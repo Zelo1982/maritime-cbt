@@ -214,7 +214,8 @@
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: prompt })
+                body: JSON.stringify({ text: prompt, prompt: prompt, message: prompt })
+
       });
       const data = await res.json();
             const reply = data.answer || data.reply || data.text || data.response || data.result || JSON.stringify(data);
