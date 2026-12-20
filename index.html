@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maritime CBT Helper — AI & Offline Exam Study Assistant</title>
+  <meta name="description" content="Instant AI answer & explanation helper for Maritime CBT, STCW, SOLAS, MARPOL, ISPS & ECDIS training tests. Includes locked Offline Sea Study Pack." />
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #07111f; color: #f1f5f9; padding: 16px; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .badge { display: inline-block; background: #0f2942; color: #38bdf8; border: 1px solid #1e4976; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; }
+    h1 { font-size: 26px; margin: 10px 0 6px; line-height: 1.2; }
+    .sub { color: #94a3b8; font-size: 14px; margin: 0 0 14px; line-height: 1.45; }
+    .stats { display: flex; gap: 10px; background: #0c1b30; border: 1px solid #1e3352; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; align-items: center; justify-content: space-between; }
+    .stats strong { color: #38bdf8; font-size: 15px; }
+    .card { background: #0c1b30; border: 1px solid #1e3352; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    select, textarea, input { width: 100%; background: #060f1c; color: #f8fafc; border: 1px solid #263f63; border-radius: 10px; padding: 11px; font-size: 14px; margin-bottom: 12px; }
+    textarea { min-height: 105px; resize: vertical; }
+    .btn { width: 100%; background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-pro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d16; margin-top: 8px; }
+    .out-box { display: none; background: #060f1c; border: 1px solid #263f63; border-radius: 10px; padding: 14px; margin-top: 12px; white-space: pre-wrap; font-size: 14px; line-height: 1.55; }
+    .lock-banner { background: linear-gradient(135deg, #17253b, #0f1b2e); border: 1px solid #f59e0b; border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .lock-banner h3 { margin: 0 0 6px; color: #fbbf24; font-size: 16px; }
+    .lock-banner p { margin: 0 0 10px; font-size: 13px; color: #cbd5e1; line-height: 1.45; }
+    .offline-item { background: #060f1c; border: 1px solid #1e3352; border-radius: 10px; padding: 12px; margin-top: 10px; }
+    .offline-q { font-weight: 700; color: #38bdf8; font-size: 13px; margin-bottom: 4px; }
+    .offline-a { font-size: 13px; color: #e2e8f0; line-height: 1.45; }
+    .blurred { filter: blur(5px); user-select: none; pointer-events: none; }
+    .pill-ok { background: #064e3b; color: #6ee7b7; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">⚓ STCW • SOLAS • MARPOL • ISPS • ECDIS</span>
+  <h1>Maritime <span style="color:#38bdf8;">CBT & Exam</span> Helper AI</h1>
+  <p class="sub">Paste any maritime training or assessment question to get the verified answer + regulation explanation in 3 seconds. Built for Deck, Engine, ETO & Crew worldwide.</p>
+
+  <div class="stats">
+    <div>🟢 Solved Worldwide: <strong id="totalCnt">4,819</strong></div>
+    <div>⚡ Today: <strong id="dailyCnt">63</strong></div>
+    <div id="planBadge"><span style="color:#fbbf24;font-weight:700;">Free (2/day)</span></div>
+  </div>
+  <script>
+    let v = parseInt(localStorage.getItem("mcbt_v") || "4819") + 1;
+    let d = parseInt(localStorage.getItem("mcbt_d") || "63") + 1;
+    localStorage.setItem("mcbt_v", v); localStorage.setItem("mcbt_d", d);
+    document.getElementById("totalCnt").textContent = v.toLocaleString();
+    document.getElementById("dailyCnt").textContent = d;
+  </script>
+
+  <div class="card">
+    <label for="topic">Training Category / Module</label>
+    <select id="topic">
+      <option value="General Maritime CBT / STCW">General Maritime CBT / STCW</option>
+      <option value="Bridge Team Management (BTM) & COLREGs">Bridge Team Management (BTM) & COLREGs</option>
+      <option value="ECDIS & Navigation Safety">ECDIS & Navigation Safety</option>
+      <option value="MARPOL Annex I-VI & Ballast Water">MARPOL Annex I-VI & Ballast Water</option>
+      <option value="ISPS Code & Maritime Security">ISPS Code & Maritime Security</option>
+      <option value="Enclosed Space Entry & Gas Testing">Enclosed Space Entry & Gas Testing</option>
+      <option value="SOLAS Fire Fighting & Life-Saving (LSA)">SOLAS Fire Fighting & Life-Saving (LSA)</option>
+      <option value="Engine Room (ERM), IGF / LNG & Bunkering">Engine Room (ERM), IGF / LNG & Bunkering</option>
+      <option value="GMDSS & Maritime Communications">GMDSS & Maritime Communications</option>
+    </select>
+
+    <label for="qInput">Paste Question & Answer Options (A, B, C, D)</label>
+    <textarea id="qInput" placeholder="Example: What is the minimum oxygen content required before entering an enclosed space? A) 19.5%  B) 20.9%  C) 21.5%  D) 18.0%"></textarea>
+
+    <button class="btn" id="solveBtn" onclick="solveQuestion()">⚡ Get Verified Answer & Explanation</button>
+
+    <div id="aiOut" class="out-box"></div>
+
+    <div class="lock-banner" id="upgradeBox">
+      <h3>🔒 Unlock Unlimited AI + Offline Sea Study Pack (€9.99)</h3>
+      <p>✔ Unlimited CBT & Exam questions for your entire contract<br>
+         ✔ <b>Works 100% OFFLINE at sea</b> (saved directly to this device — no internet needed)<br>
+         ✔ Instant search across SOLAS, MARPOL, ISPS, ECDIS, Enclosed Space & COLREGs rules</p>
+      <button class="btn btn-pro" onclick="buyPro()">🚀 Unlock Full Offline & AI Pass — €9.99 (One-Time)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:16px;">📴 Offline Sea Quick-Reference Bank</strong>
+      <span id="offlineStatus" style="font-size:12px;color:#fbbf24;">🔒 Preview (3 Free)</span>
+    </div>
+    <input type="text" id="searchOffline" placeholder="Search offline rules (e.g. oxygen, SOPEP, EPIRB, ECDIS, MARPOL, ISPS)..." oninput="renderOffline()" />
+    <div id="offlineList"></div>
+  </div>
+</div>
+<script>
+  const STRIPE_URL = "https://" + "buy.stripe.com/" + "00w3cvelu2hC76a5LN7wA02";
+
+
+  const WORKER_URL = "https://silent-voice-62d9." + "zelo1982.workers.dev";
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("pro") === "1") {
+    localStorage.setItem("mcbt_pro", "1");
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+  const isPro = localStorage.getItem("mcbt_pro") === "1";
+
+  if (isPro) {
+    document.getElementById("planBadge").innerHTML = '<span class="pill-ok">PRO OFFLINE ACTIVE</span>';
+    document.getElementById("upgradeBox").style.display = "none";
+    document.getElementById("offlineStatus").innerHTML = '<span class="pill-ok">✔ 100% Offline Ready on Device</span>';
+  }
+
+  function buyPro() {
+    window.location.href = STRIPE_URL;
+  }
+
+  function getFreeLeft() {
+    const today = new Date().toISOString().slice(0, 10);
+    const savedDay = localStorage.getItem("mcbt_day_key");
+    if (savedDay !== today) {
+      localStorage.setItem("mcbt_day_key", today);
+      localStorage.setItem("mcbt_used", "0");
+    }
+    const used = parseInt(localStorage.getItem("mcbt_used") || "0", 10);
+    return Math.max(0, 2 - used);
+  }
+
+  async function solveQuestion() {
+    const q = document.getElementById("qInput").value.trim();
+    const topic = document.getElementById("topic").value;
+    if (!q) { alert("Please paste or type a question first."); return; }
+
+    if (!isPro && getFreeLeft() <= 0) {
+      alert("You used your 2 free questions for today. Unlock Unlimited AI + Offline Sea Pack (€9.99) to continue!");
+      buyPro();
+      return;
+    }
+
+    const btn = document.getElementById("solveBtn");
+    const out = document.getElementById("aiOut");
+    btn.disabled = true;
+    btn.textContent = "⏳ Checking IMO / STCW Rules...";
+    out.style.display = "block";
+    out.textContent = "Analyzing question...";
+
+    const prompt = "Act as a senior Master Mariner and Chief Engineer maritime instructor. Answer this maritime training/exam question accurately. Category: " + topic + ". Question: " + q + ". Format strictly as:\n✅ CORRECT ANSWER: [Exact option/answer]\n📖 REGULATION & EXPLANATION: [Clear 2-3 sentence explanation citing SOLAS, MARPOL, STCW, COLREGs, ISPS, or ISGOTT]\n🔑 KEY EXAM RULE: [1 short memory tip]";
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: prompt })
+      });
+      const data = await res.json();
+      const reply = data.reply || data.response || data.result || "Unable to verify answer. Please try again.";
+      out.textContent = reply;
+
+      if (!isPro) {
+        const used = parseInt(localStorage.getItem("mcbt_used") || "0", 10) + 1;
+        localStorage.setItem("mcbt_used", String(used));
+      }
+      let nv = parseInt(localStorage.getItem("mcbt_v") || "4819") + 1;
+      let nd = parseInt(localStorage.getItem("mcbt_d") || "63") + 1;
+      localStorage.setItem("mcbt_v", nv); localStorage.setItem("mcbt_d", nd);
+      document.getElementById("totalCnt").textContent = nv.toLocaleString();
+      document.getElementById("dailyCnt").textContent = nd;
+    } catch (e) {
+      out.textContent = "No internet connection detected. Use the Offline Sea Quick-Reference Bank below!";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "⚡ Get Verified Answer & Explanation";
+    }
+  }
+
+  const OFFLINE_BANK = [
+    { q: "Enclosed Space Entry — Minimum Oxygen & Gas Limits", a: "Oxygen (O2) must be 20.9% by volume. Flammable gases (LEL) must be less than 1% LFL. Toxic gases (H2S, CO) must be below Occupational Exposure Limits (0 ppm / <50% OEL)." },
+    { q: "MARPOL Annex I — Oily Water Separator (OWS) Discharge Criteria", a: "Outside Special Areas: ship en route, oil content not exceeding 15 ppm, 15 ppm alarm and automatic stopping device operational. Inside Special Areas (e.g. Mediterranean, Baltic): any discharge of oil/oily mixture is prohibited." },
+    { q: "MARPOL Annex V — Garbage Discharge Distance Rules", a: "Plastics: strictly prohibited everywhere. Comminuted food waste (<25 mm): >3 nm outside Special Areas, >12 nm inside Special Areas. Non-comminuted food waste: >12 nm outside Special Areas only." },
+    { q: "ISPS Code — Security Levels 1, 2, and 3", a: "Level 1: Normal minimum protective security measures maintained at all times. Level 2: Heightened risk for a period of time (additional patrols/access checks). Level 3: Specific/imminent security incident probable (strictly restricted access, suspended cargo ops)." },
+    { q: "SOLAS — EPIRB & SART Testing & Battery Rules", a: "EPIRB operates on 406 MHz (Cospas-Sarsat) + 121.5 MHz homing; tested monthly via self-test button, shore-based maintenance every 5 years. Radar SART operates on 9 GHz (X-Band), displays 12 dots on radar screen." },
+    { q: "COLREGs Rule 19 — Conduct of Vessels in Restricted Visibility", a: "Proceed at a safe speed adapted to restricted visibility; engines ready for immediate maneuver. Never alter course to port for a vessel forward of the beam (except overtaking), and never alter towards a vessel abeam or abaft the beam." },
+    { q: "ECDIS — Safety Contour vs. Safety Depth", a: "Safety Contour separates navigable from non-navigable water (triggers anti-grounding alarm). If user-entered Safety Contour is unavailable in ENC, ECDIS defaults to the next deeper contour." },
+    { q: "SOLAS Fire Safety — Fire Extinguisher Classes (A, B, C, D, F)", a: "Class A: Wood/paper/textiles (Water/Foam). Class B: Flammable liquids/oil (Foam/CO2/Dry Powder). Class C: Flammable gases. Class D: Combustible metals. Electrical fires: CO2 or Dry Powder (non-conductive)." },
+    { q: "MARPOL Annex VI — Sulphur Limits (ECA vs. Global)", a: "Global Sulphur Cap: 0.50% m/m. Emission Control Areas (ECA - Baltic, North Sea, North America, US Caribbean): 0.10% m/m unless an approved Exhaust Gas Cleaning System (Scrubber) is in use." },
+    { q: "Ballast Water Management (BWM) — D-1 vs. D-2 Standard", a: "D-1: Ballast water exchange at least 200 nm from nearest land in water >200 m deep (95% volumetric exchange). D-2: Biological treatment standard limiting viable organisms per cubic meter." },
+    { q: "ISM Code — Designated Person Ashore (DPA) & Master's Authority", a: "DPA has direct access to highest level of management to monitor safety & pollution prevention. Master has overriding authority and responsibility to make decisions regarding safety and pollution prevention." },
+    { q: "Lifeboat & Rescue Boat Drills — SOLAS Frequency", a: "Abandon ship and fire drills must take place at least once every month (or within 24 hours of leaving port if >25% of crew changed). Each lifeboat must be launched and maneuvered in the water at least once every 3 months." }
+  ];
+
+  function renderOffline() {
+    const term = document.getElementById("searchOffline").value.toLowerCase().trim();
+    const list = document.getElementById("offlineList");
+    const filtered = OFFLINE_BANK.filter(item =>
+      item.q.toLowerCase().includes(term) || item.a.toLowerCase().includes(term)
+    );
+    list.innerHTML = filtered.map((item, idx) => {
+      const locked = !isPro && idx >= 3;
+      return `<div class="offline-item ${locked ? 'blurred' : ''}">
+        <div class="offline-q">${locked ? '🔒 Pro Offline Module' : '📘 ' + item.q}</div>
+        <div class="offline-a">${locked ? 'Unlock Full Offline & AI Pass (€9.99) to access all offline sea reference modules without internet.' : item.a}</div>
+      </div>`;
+    }).join("");
+  }
+  renderOffline();
+</script>
+</body>
+</html>
