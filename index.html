@@ -217,7 +217,8 @@
         body: JSON.stringify({ message: prompt })
       });
       const data = await res.json();
-      const reply = data.reply || data.response || data.result || "Unable to verify answer. Please try again.";
+            const reply = data.answer || data.reply || data.text || data.response || data.result || JSON.stringify(data);
+
       out.textContent = reply;
 
       if (!isPro) {
