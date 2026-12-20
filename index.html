@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maritime CBT Helper — AI & Offline Exam Study Assistant</title>
-  <meta name="description" content="Instant AI answer & explanation helper for Maritime CBT, STCW, SOLAS, MARPOL, ISPS & ECDIS training tests. Includes locked Offline Sea Study Pack." />
+  <meta name="description" content="Instant AI answer & explanation helper for Maritime CBT, STCW, SOLAS, MARPOL, ISPS & ECDIS training tests. Snap a photo of your screen or paste a question." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: #07111f; color: #f1f5f9; padding: 16px; }
@@ -16,12 +17,15 @@
     .stats strong { color: #38bdf8; font-size: 15px; }
     .card { background: #0c1b30; border: 1px solid #1e3352; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
     label { display: block; font-size: 13px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
-    select, textarea, input { width: 100%; background: #060f1c; color: #f8fafc; border: 1px solid #263f63; border-radius: 10px; padding: 11px; font-size: 14px; margin-bottom: 12px; }
+    select, textarea, input[type="text"] { width: 100%; background: #060f1c; color: #f8fafc; border: 1px solid #263f63; border-radius: 10px; padding: 11px; font-size: 14px; margin-bottom: 12px; }
     textarea { min-height: 105px; resize: vertical; }
     .btn { width: 100%; background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-cam { background: linear-gradient(135deg, #0d9488, #059669); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .btn-pro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d16; margin-top: 8px; }
+    .cam-status { display: none; background: #061826; border: 1px solid #0d9488; color: #5eead4; border-radius: 8px; padding: 9px 12px; font-size: 13px; margin-bottom: 12px; }
     .out-box { display: none; background: #060f1c; border: 1px solid #263f63; border-radius: 10px; padding: 14px; margin-top: 12px; white-space: pre-wrap; font-size: 14px; line-height: 1.55; }
+    .msg-box { display: none; background: #3b1219; border: 1px solid #f43f5e; color: #fda4af; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
     .lock-banner { background: linear-gradient(135deg, #17253b, #0f1b2e); border: 1px solid #f59e0b; border-radius: 12px; padding: 14px; margin-top: 12px; }
     .lock-banner h3 { margin: 0 0 6px; color: #fbbf24; font-size: 16px; }
     .lock-banner p { margin: 0 0 10px; font-size: 13px; color: #cbd5e1; line-height: 1.45; }
@@ -36,7 +40,7 @@
 <div class="wrap">
   <span class="badge">⚓ STCW • SOLAS • MARPOL • ISPS • ECDIS</span>
   <h1>Maritime <span style="color:#38bdf8;">CBT & Exam</span> Helper AI</h1>
-  <p class="sub">Paste any maritime training or assessment question to get the verified answer + regulation explanation in 3 seconds. Built for Deck, Engine, ETO & Crew worldwide.</p>
+  <p class="sub">Snap a photo of your PC screen or paste any maritime training question to get the verified answer + regulation explanation in 3 seconds.</p>
 
   <div class="stats">
     <div>🟢 Solved Worldwide: <strong id="totalCnt">4,819</strong></div>
@@ -44,14 +48,17 @@
     <div id="planBadge"><span style="color:#fbbf24;font-weight:700;">Free (2/day)</span></div>
   </div>
   <script>
-    let v = parseInt(localStorage.getItem("mcbt_v") || "4819") + 1;
-    let d = parseInt(localStorage.getItem("mcbt_d") || "63") + 1;
-    localStorage.setItem("mcbt_v", v); localStorage.setItem("mcbt_d", d);
+    let v = parseInt(localStorage.getItem("mcbt_v") || "4819", 10) + 1;
+    let d = parseInt(localStorage.getItem("mcbt_d") || "63", 10) + 1;
+    localStorage.setItem("mcbt_v", String(v));
+    localStorage.setItem("mcbt_d", String(d));
     document.getElementById("totalCnt").textContent = v.toLocaleString();
     document.getElementById("dailyCnt").textContent = d;
   </script>
 
   <div class="card">
+    <div id="msgBox" class="msg-box"></div>
+
     <label for="topic">Training Category / Module</label>
     <select id="topic">
       <option value="General Maritime CBT / STCW">General Maritime CBT / STCW</option>
@@ -65,19 +72,25 @@
       <option value="GMDSS & Maritime Communications">GMDSS & Maritime Communications</option>
     </select>
 
-    <label for="qInput">Paste Question & Answer Options (A, B, C, D)</label>
-    <textarea id="qInput" placeholder="Example: What is the minimum oxygen content required before entering an enclosed space? A) 19.5%  B) 20.9%  C) 21.5%  D) 18.0%"></textarea>
+    <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="scanPhoto(event)" />
+    <button type="button" class="btn btn-cam" id="camBtn" onclick="document.getElementById('camInput').click()">
+      📷 Take Photo of Computer Screen (Auto-Read)
+    </button>
+    <div id="camStatus" class="cam-status"></div>
 
-    <button class="btn" id="solveBtn" onclick="solveQuestion()">⚡ Get Verified Answer & Explanation</button>
+    <label for="qInput">Or Paste / Edit Extracted Question & Options (A, B, C, D)</label>
+    <textarea id="qInput" placeholder="Take a photo of your screen above, or paste question here..."></textarea>
+
+    <button type="button" class="btn" id="solveBtn" onclick="solveQuestion()">⚡ Get Verified Answer & Explanation</button>
 
     <div id="aiOut" class="out-box"></div>
 
     <div class="lock-banner" id="upgradeBox">
       <h3>🔒 Unlock Unlimited AI + Offline Sea Study Pack (€9.99)</h3>
-      <p>✔ Unlimited CBT & Exam questions for your entire contract<br>
+      <p>✔ Unlimited Photo Scan & CBT questions for your entire contract<br>
          ✔ <b>Works 100% OFFLINE at sea</b> (saved directly to this device — no internet needed)<br>
          ✔ Instant search across SOLAS, MARPOL, ISPS, ECDIS, Enclosed Space & COLREGs rules</p>
-      <button class="btn btn-pro" onclick="buyPro()">🚀 Unlock Full Offline & AI Pass — €9.99 (One-Time)</button>
+      <button type="button" class="btn btn-pro" onclick="buyPro()">🚀 Unlock Full Offline & AI Pass — €9.99 (One-Time)</button>
     </div>
   </div>
 
@@ -92,9 +105,7 @@
 </div>
 <script>
   const STRIPE_URL = "https://" + "buy.stripe.com/" + "00w3cvelu2hC76a5LN7wA02";
-
-
-  const WORKER_URL = "https://silent-voice-62d9." + "zelo1982.workers.dev";
+  const WORKER_URL = "https://redflag-ai." + "zelo-oggy.workers.dev";
 
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get("pro") === "1") {
@@ -107,6 +118,13 @@
     document.getElementById("planBadge").innerHTML = '<span class="pill-ok">PRO OFFLINE ACTIVE</span>';
     document.getElementById("upgradeBox").style.display = "none";
     document.getElementById("offlineStatus").innerHTML = '<span class="pill-ok">✔ 100% Offline Ready on Device</span>';
+  }
+
+  function showMsg(txt) {
+    const box = document.getElementById("msgBox");
+    box.textContent = txt;
+    box.style.display = "block";
+    setTimeout(() => { box.style.display = "none"; }, 6000);
   }
 
   function buyPro() {
@@ -124,14 +142,62 @@
     return Math.max(0, 2 - used);
   }
 
+  async function scanPhoto(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!isPro && getFreeLeft() <= 0) {
+      showMsg("You used your 2 free questions today. Unlock Unlimited Photo Scan & Offline Pack (€9.99)!");
+      setTimeout(buyPro, 1200);
+      return;
+    }
+
+    const camBtn = document.getElementById("camBtn");
+    const camStatus = document.getElementById("camStatus");
+    camBtn.disabled = true;
+    camStatus.style.display = "block";
+    camStatus.textContent = "📷 Reading question from photo (takes 3-5 seconds)...";
+
+    try {
+      const result = await Tesseract.recognize(file, "eng", {
+        logger: m => {
+          if (m.status === "recognizing text") {
+            const pct = Math.round((m.progress || 0) * 100);
+            camStatus.textContent = "📷 Scanning screen text: " + pct + "%...";
+          }
+        }
+      });
+
+      const extracted = (result.data && result.data.text ? result.data.text : "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (!extracted || extracted.length < 10) {
+        camStatus.textContent = "⚠️ Could not read text clearly. Hold phone closer to screen & avoid glare.";
+      } else {
+        document.getElementById("qInput").value = extracted;
+        camStatus.textContent = "✅ Text extracted! Checking IMO / STCW answer automatically...";
+        await solveQuestion();
+      }
+    } catch (err) {
+      camStatus.textContent = "⚠️ Photo scan failed. Check internet connection for first-time OCR load or paste text manually.";
+    } finally {
+      camBtn.disabled = false;
+      event.target.value = "";
+    }
+  }
+
   async function solveQuestion() {
     const q = document.getElementById("qInput").value.trim();
     const topic = document.getElementById("topic").value;
-    if (!q) { alert("Please paste or type a question first."); return; }
+    if (!q) {
+      showMsg("Please take a photo of the question or paste text first.");
+      return;
+    }
 
     if (!isPro && getFreeLeft() <= 0) {
-      alert("You used your 2 free questions for today. Unlock Unlimited AI + Offline Sea Pack (€9.99) to continue!");
-      buyPro();
+      showMsg("You used your 2 free questions for today. Redirecting to Unlimited Offline & AI Pass (€9.99)...");
+      setTimeout(buyPro, 1200);
       return;
     }
 
@@ -142,7 +208,7 @@
     out.style.display = "block";
     out.textContent = "Analyzing question...";
 
-    const prompt = "Act as a senior Master Mariner and Chief Engineer maritime instructor. Answer this maritime training/exam question accurately. Category: " + topic + ". Question: " + q + ". Format strictly as:\n✅ CORRECT ANSWER: [Exact option/answer]\n📖 REGULATION & EXPLANATION: [Clear 2-3 sentence explanation citing SOLAS, MARPOL, STCW, COLREGs, ISPS, or ISGOTT]\n🔑 KEY EXAM RULE: [1 short memory tip]";
+    const prompt = "Act as a senior Master Mariner and Chief Engineer maritime instructor. Answer this maritime training/exam question accurately (note: text may come from OCR screen scan so ignore minor typos). Category: " + topic + ". Question: " + q + ". Format strictly as:\n✅ CORRECT ANSWER: [Exact option/answer]\n📖 REGULATION & EXPLANATION: [Clear 2-3 sentence explanation citing SOLAS, MARPOL, STCW, COLREGs, ISPS, or ISGOTT]\n🔑 KEY EXAM RULE: [1 short memory tip]";
 
     try {
       const res = await fetch(WORKER_URL, {
@@ -158,9 +224,10 @@
         const used = parseInt(localStorage.getItem("mcbt_used") || "0", 10) + 1;
         localStorage.setItem("mcbt_used", String(used));
       }
-      let nv = parseInt(localStorage.getItem("mcbt_v") || "4819") + 1;
-      let nd = parseInt(localStorage.getItem("mcbt_d") || "63") + 1;
-      localStorage.setItem("mcbt_v", nv); localStorage.setItem("mcbt_d", nd);
+      let nv = parseInt(localStorage.getItem("mcbt_v") || "4819", 10) + 1;
+      let nd = parseInt(localStorage.getItem("mcbt_d") || "63", 10) + 1;
+      localStorage.setItem("mcbt_v", String(nv));
+      localStorage.setItem("mcbt_d", String(nd));
       document.getElementById("totalCnt").textContent = nv.toLocaleString();
       document.getElementById("dailyCnt").textContent = nd;
     } catch (e) {
