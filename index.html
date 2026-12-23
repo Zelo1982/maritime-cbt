@@ -277,10 +277,25 @@
   renderOffline();
 </script>
   <script>
+  const iconSvg = encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#07111f"/><text x="50%" y="56%" font-size="270" text-anchor="middle" dominant-baseline="middle">⚓</text></svg>');
+  const manifest = {
+    name: "Maritime CBT & Exam Helper AI",
+    short_name: "Maritime CBT",
+    start_url: location.origin + location.pathname,
+    display: "standalone",
+    background_color: "#07111f",
+    theme_color: "#07111f",
+    icons: [{ src: "data:image/svg+xml," + iconSvg, sizes: "512x512", type: "image/svg+xml" }]
+  };
+  const mLink = document.createElement("link");
+  mLink.rel = "manifest";
+  mLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/json" }));
+  document.head.appendChild(mLink);
+
   const installBtn = document.createElement("button");
   installBtn.textContent = "📲 Install App on Phone";
   installBtn.style.cssText = "display:block;width:100%;max-width:760px;margin:0 auto 14px;background:#132c4a;color:#38bdf8;border:1px solid #2563eb;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;";
-  
+
   const tipBox = document.createElement("div");
   tipBox.style.cssText = "display:none;max-width:760px;margin:0 auto 14px;background:#0c223b;border:1px solid #38bdf8;color:#e0f2fe;border-radius:10px;padding:11px;font-size:13px;line-height:1.45;";
 
@@ -296,8 +311,8 @@
     tipBox.style.display = "block";
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     tipBox.innerHTML = isIOS
-      ? "📲 <b>iPhone / iPad:</b> Tap the <b>Share icon (↑)</b> at the bottom of Safari and choose <b>'Add to Home Screen'</b>."
-      : "📲 <b>Android / PC:</b> Tap the browser menu <b>(⋮)</b> in the top-right corner and choose <b>'Add to Home screen'</b> or <b>'Install app'</b>.";
+      ? "📲 <b>iPhone / iPad:</b> Tap <b>Share (↑)</b> at the bottom of Safari and choose <b>'Add to Home Screen'</b>."
+      : "📲 <b>Android / PC:</b> Open in <b>Chrome</b>, tap menu <b>(⋮)</b> in top-right and choose <b>'Install app'</b> or <b>'Add to Home screen'</b>.";
   };
 
   document.body.insertBefore(tipBox, document.body.firstChild);
