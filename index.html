@@ -277,30 +277,27 @@
   renderOffline();
 </script>
   <script>
-  const iconSvg = encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#07111f"/><text x="50%" y="56%" font-size="270" text-anchor="middle" dominant-baseline="middle">⚓</text></svg>');
-  const manifest = {
-    name: "Maritime CBT & Exam Helper AI",
-    short_name: "Maritime CBT",
-    start_url: location.origin + location.pathname,
-    display: "standalone",
-    background_color: "#07111f",
-    theme_color: "#07111f",
-    icons: [{ src: "data:image/svg+xml," + iconSvg, sizes: "512x512", type: "image/svg+xml" }]
-  };
   const mLink = document.createElement("link");
   mLink.rel = "manifest";
-  mLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/json" }));
+  mLink.href = "/manifest.json";
   document.head.appendChild(mLink);
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
 
   const installBtn = document.createElement("button");
   installBtn.textContent = "📲 Install App on Phone";
   installBtn.style.cssText = "display:block;width:100%;max-width:760px;margin:0 auto 14px;background:#132c4a;color:#38bdf8;border:1px solid #2563eb;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;";
 
   const tipBox = document.createElement("div");
-  tipBox.style.cssText = "display:none;max-width:760px;margin:0 auto 14px;background:#0c223b;border:1px solid #38bdf8;color:#e0f2fe;border-radius:10px;padding:11px;font-size:13px;line-height:1.45;";
+  tipBox.style.cssText = "display:none;max-width:760px;margin:0 auto 14px;background:#0c223b;border:1px solid #38bdf8;color:#e0f2fe;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;";
 
   let deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
 
   installBtn.onclick = async () => {
     if (deferredPrompt) {
@@ -311,8 +308,8 @@
     tipBox.style.display = "block";
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     tipBox.innerHTML = isIOS
-      ? "📲 <b>iPhone / iPad:</b> Tap <b>Share (↑)</b> at the bottom of Safari and choose <b>'Add to Home Screen'</b>."
-      : "📲 <b>Android / PC:</b> Open in <b>Chrome</b>, tap menu <b>(⋮)</b> in top-right and choose <b>'Install app'</b> or <b>'Add to Home screen'</b>.";
+      ? "📲 <b>How to save app icon on iPhone / iPad:</b><br>1. Open this link in <b>Safari</b>.<br>2. Tap the <b>Share button (□↑)</b> at the bottom of your screen.<br>3. Scroll down and tap <b>'Add to Home Screen'</b> → <b>'Add'</b>.<br>⚓ The app icon will appear on your iPhone screen & work offline at sea!"
+      : "📲 <b>How to install on Android / PC:</b><br>Tap the browser menu <b>(⋮)</b> in the top-right corner and select <b>'Install app'</b> or <b>'Add to Home screen'</b> — it saves the app icon to your phone for offline sea access!";
   };
 
   document.body.insertBefore(tipBox, document.body.firstChild);
