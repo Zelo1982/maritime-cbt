@@ -276,5 +276,33 @@
   }
   renderOffline();
 </script>
+  <script>
+  const installBtn = document.createElement("button");
+  installBtn.textContent = "📲 Install App on Phone";
+  installBtn.style.cssText = "display:block;width:100%;max-width:760px;margin:0 auto 14px;background:#132c4a;color:#38bdf8;border:1px solid #2563eb;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;";
+  
+  const tipBox = document.createElement("div");
+  tipBox.style.cssText = "display:none;max-width:760px;margin:0 auto 14px;background:#0c223b;border:1px solid #38bdf8;color:#e0f2fe;border-radius:10px;padding:11px;font-size:13px;line-height:1.45;";
+
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+
+  installBtn.onclick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+      return;
+    }
+    tipBox.style.display = "block";
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    tipBox.innerHTML = isIOS
+      ? "📲 <b>iPhone / iPad:</b> Tap the <b>Share icon (↑)</b> at the bottom of Safari and choose <b>'Add to Home Screen'</b>."
+      : "📲 <b>Android / PC:</b> Tap the browser menu <b>(⋮)</b> in the top-right corner and choose <b>'Add to Home screen'</b> or <b>'Install app'</b>.";
+  };
+
+  document.body.insertBefore(tipBox, document.body.firstChild);
+  document.body.insertBefore(installBtn, document.body.firstChild);
+</script>
+
 </body>
 </html>
