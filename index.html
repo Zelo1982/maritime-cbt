@@ -321,7 +321,8 @@
       }
       var allTexts = nodes.map(function(el, i) { return ORIGINALS[i]; }).concat([ORIGINALS.ph]);
       var joined = allTexts.join("\n|||\n");
-            var trApi = "https://translate.google" + "https://apis.com";
+                  var trApi = ["https://translate", "googleapis", "com"].join(".") + "/translate_a/single?client=gtx&sl=en&tl=";
+
 
       fetch(trApi + encodeURIComponent(code) + "&dt=t&q=" + encodeURIComponent(joined))
         .then(function(r) { return r.json(); })
