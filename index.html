@@ -191,7 +191,8 @@
         else { st.textContent = "⚠️ Could not read text clearly. Try closer photo or paste text."; }
       }).catch(function(){ st.textContent = "⚠️ OCR error. Please paste text manually."; });
     });
-                 function notifyAdmin(t) { fetch(ADMIN_URL, { method: "POST", mode: "no-cors", body: t }).catch(function(){}); }
+                     function notifyAdmin(t) { fetch(ADMIN_URL, { method: "POST", body: t }).catch(function(){}); }
+
    
 
     (function initCounter() {
@@ -273,7 +274,8 @@
       var msg = crewText.value.trim(); if (!msg) return;
       var rk = crewRank.value.trim() || "Seafarer"; localStorage.setItem("mcbt_rank", rk);
       crewSend.disabled = true; crewSend.textContent = "...";
-            fetch(CHAT_URL, { method: "POST", mode: "no-cors", body: rk + ": " + msg })
+                  fetch(CHAT_URL, { method: "POST", body: rk + ": " + msg })
+
 
                 .then(function() { crewText.value = ""; setTimeout(loadMsgs, 900); })
 
