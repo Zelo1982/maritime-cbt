@@ -315,6 +315,59 @@
   document.body.insertBefore(tipBox, document.body.firstChild);
   document.body.insertBefore(installBtn, document.body.firstChild);
 </script>
+<script>
+  const langLabel = document.createElement("label");
+  langLabel.textContent = "🌐 Explanation Language (AI Reply)";
+  langLabel.setAttribute("for", "aiLang");
+
+  const langSelect = document.createElement("select");
+  langSelect.id = "aiLang";
+  const langs = [
+    ["English", "🇬🇧 English (Default)"],
+    ["Croatian (Hrvatski)", "🇭🇷 Hrvatski (Croatian)"],
+    ["Serbian (Srpski)", "🇷🇸 Srpski (Serbian)"],
+    ["Bosnian (Bosanski)", "🇧🇦 Bosanski (Bosnian)"],
+    ["Tagalog / Filipino", "🇵🇭 Filipino / Tagalog"],
+    ["Hindi (हिन्दी)", "🇮🇳 Hindi / Indian"],
+    ["Indonesian (Bahasa Indonesia)", "🇮🇩 Bahasa Indonesia"],
+    ["Ukrainian (Українська)", "🇺🇦 Українська (Ukrainian)"],
+    ["Russian (Русский)", "🇷🇺 Русский (Russian)"],
+    ["Greek (Ελληνικά)", "🇬🇷 Ελληνικά (Greek)"],
+    ["Turkish (Türkçe)", "🇹🇷 Türkçe (Turkish)"],
+    ["Spanish (Español)", "🇪🇸 Español (Spanish)"],
+    ["Portuguese (Português)", "🇵🇹 Português (Portuguese)"],
+    ["Arabic (العربية)", "🇸🇦 العربية (Arabic)"],
+    ["Chinese (中文)", "🇨🇳 中文 (Chinese)"]
+  ];
+  langs.forEach(([val, txt]) => {
+    const opt = document.createElement("option");
+    opt.value = val;
+    opt.textContent = txt;
+    langSelect.appendChild(opt);
+  });
+  langSelect.value = localStorage.getItem("mcbt_lang") || "English";
+  langSelect.onchange = () => localStorage.setItem("mcbt_lang", langSelect.value);
+
+  const topicEl = document.getElementById("topic");
+  topicEl.parentNode.insertBefore(langLabel, topicEl);
+  topicEl.parentNode.insertBefore(langSelect, topicEl);
+
+  const origFetch = window.fetch;
+  window.fetch = function(url, opts) {
+    if (typeof url === "string" && url.includes("cbt-ai") && opts && opts.body) {
+      const chosen = langSelect.value;
+      if (chosen && chosen !== "English") {
+        const bodyObj = JSON.parse(opts.body);
+        const addRule = " IMPORTANT: Keep the exact English exam option letter/text under CORRECT ANSWER, but write the REGULATION & EXPLANATION and KEY EXAM RULE strictly in " + chosen + " language.";
+        ["text", "prompt", "message", "msg", "q", "question"].forEach(k => {
+          if (bodyObj[k]) bodyObj[k] += addRule;
+        });
+        opts.body = JSON.stringify(bodyObj);
+      }
+    }
+    return origFetch.apply(this, arguments);
+  };
+</script>
 
 </body>
 </html>
