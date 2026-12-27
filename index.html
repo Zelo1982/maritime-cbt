@@ -317,24 +317,88 @@
 </script>
 <script>
 (function() {
+  var langs = [
+    ["en", "English", "🇬🇧 English (Default)"],
+    ["hr", "Croatian", "🇭🇷 Hrvatski (Croatian)"],
+    ["sr", "Serbian", "🇷🇸 Srpski (Serbian)"],
+    ["bs", "Bosnian", "🇧🇦 Bosanski (Bosnian)"],
+    ["tl", "Filipino Tagalog", "🇵🇭 Filipino / Tagalog"],
+    ["hi", "Hindi", "🇮🇳 Hindi / Indian"],
+    ["id", "Indonesian", "🇮🇩 Bahasa Indonesia"],
+    ["uk", "Ukrainian", "🇺🇦 Українська (Ukrainian)"],
+    ["ru", "Russian", "🇷🇺 Русский (Russian)"],
+    ["el", "Greek", "🇬🇷 Ελληνικά (Greek)"],
+    ["tr", "Turkish", "🇹🇷 Türkçe (Turkish)"],
+    ["es", "Spanish", "🇪🇸 Español (Spanish)"],
+    ["pt", "Portuguese", "🇵🇹 Português (Portuguese)"],
+    ["ar", "Arabic", "🇸🇦 العربية (Arabic)"],
+    ["zh-CN", "Chinese", "🇨🇳 中文 (Chinese)"]
+  ];
+
   var box = document.createElement("div");
   box.style.marginBottom = "12px";
-  box.innerHTML = '<label for="aiLang">🌐 Explanation Language (AI Reply)</label><select id="aiLang"><option value="English">🇬🇧 English (Default)</option><option value="Croatian">🇭🇷 Hrvatski (Croatian)</option><option value="Serbian">🇷🇸 Srpski (Serbian)</option><option value="Bosnian">🇧🇦 Bosanski (Bosnian)</option><option value="Filipino Tagalog">🇵🇭 Filipino / Tagalog</option><option value="Hindi">🇮🇳 Hindi / Indian</option><option value="Indonesian">🇮🇩 Bahasa Indonesia</option><option value="Ukrainian">🇺🇦 Українська (Ukrainian)</option><option value="Russian">🇷🇺 Русский (Russian)</option><option value="Greek">🇬🇷 Ελληνικά (Greek)</option><option value="Turkish">🇹🇷 Türkçe (Turkish)</option><option value="Spanish">🇪🇸 Español (Spanish)</option><option value="Portuguese">🇵🇹 Português (Portuguese)</option><option value="Arabic">🇸🇦 العربية (Arabic)</option><option value="Chinese">🇨🇳 中文 (Chinese)</option></select>';
+  var optsHtml = langs.map(function(l) { return '<option value="' + l[0] + '" data-name="' + l[1] + '">' + l[2] + '</option>'; }).join("");
+  box.innerHTML = '<label for="aiLang">🌐 Language / Jezik</label><select id="aiLang">' + optsHtml + '</select>';
+
   var t = document.getElementById("topic");
-  if (t && t.parentNode) {
-    t.parentNode.insertBefore(box, t.previousElementSibling || t);
-  }
+  if (t && t.parentNode) t.parentNode.insertBefore(box, t.previousElementSibling || t);
+
   var sel = document.getElementById("aiLang");
-  if (sel) {
-    sel.value = localStorage.getItem("mcbt_lang") || "English";
-    sel.onchange = function() { localStorage.setItem("mcbt_lang", sel.value); };
+  var cache = {};
+
+  function trText(txt, code) {
+    if (!txt || code === "en") return Promise.resolve(txt);
+    var key = code + ":" + txt;
+    if (cache[key]) return Promise.resolve(cache[key]);
+    var api = "https://translate.googleapis." + "com/translate_a/single?client=gtx&sl=en&tl=" + encodeURIComponent(code) + "&dt=t&q=" + encodeURIComponent(txt);
+    return fetch(api)
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        var res = d[0].map(function(x) { return x[0]; }).join("");
+        cache[key] = res;
+        return res;
+      })
+      .catch(function() { return txt; });
   }
+
+  function translateUI(code) {
+    var els = document.querySelectorAll("h1, .sub, label:not([for='aiLang']), button, .lock-banner h3, .lock-banner p, .offline-q, .offline-a, #topic option");
+    els.forEach(function(el) {
+      if (!el.dataset.orig) el.dataset.orig = el.innerText.trim();
+      if (code === "en") {
+        el.innerText = el.dataset.orig;
+      } else {
+        trText(el.dataset.orig, code).then(function(t) { el.innerText = t; });
+      }
+    });
+    var inputs = document.querySelectorAll("#qInput, #searchOffline");
+    inputs.forEach(function(inp) {
+      if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder;
+      if (code === "en") {
+        inp.placeholder = inp.dataset.origPh;
+      } else {
+        trText(inp.dataset.origPh, code).then(function(t) { inp.placeholder = t; });
+      }
+    });
+  }
+
+  if (sel) {
+    var saved = localStorage.getItem("mcbt_lang_code") || "en";
+    sel.value = saved;
+    if (saved !== "en") setTimeout(function() { translateUI(saved); }, 300);
+    sel.onchange = function() {
+      localStorage.setItem("mcbt_lang_code", sel.value);
+      translateUI(sel.value);
+    };
+  }
+
   var origFetch = window.fetch;
   window.fetch = function(url, opts) {
-    if (typeof url === "string" && url.indexOf("cbt-ai") !== -1 && opts && opts.body && sel && sel.value !== "English") {
+    if (typeof url === "string" && url.indexOf("cbt-ai") !== -1 && opts && opts.body && sel && sel.value !== "en") {
       try {
+        var langName = sel.options[sel.selectedIndex].getAttribute("data-name") || "English";
         var b = JSON.parse(opts.body);
-        var r = " IMPORTANT: Keep the exact English exam option under CORRECT ANSWER, but write REGULATION & EXPLANATION and KEY EXAM RULE strictly in " + sel.value + " language.";
+        var r = " IMPORTANT: Keep the exact English exam option letter and English answer text under CORRECT ANSWER, but write REGULATION & EXPLANATION and KEY EXAM RULE strictly in " + langName + " language.";
         ["text","prompt","message","msg","q","question"].forEach(function(k) { if (b[k]) b[k] += r; });
         opts.body = JSON.stringify(b);
       } catch(e) {}
@@ -343,7 +407,6 @@
   };
 })();
 </script>
-
 
 </body>
 </html>
