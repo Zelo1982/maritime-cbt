@@ -434,21 +434,23 @@
     var href = el.getAttribute("href") || "";
     var id = el.id || "";
     var ntfyUrl = "https://ntfy." + "sh/" + ADMIN_TOPIC;
-    if (href.indexOf("stripe.com") !== -1) {
+        if (href.indexOf("stripe.com") !== -1) {
       fetch(ntfyUrl, {
         method: "POST",
-        headers: { "Title": "💳 User Clicked €9.99 Checkout!" },
+        headers: { "Title": "User Clicked 9.99 Checkout", "Tags": "credit_card" },
         body: "Someone opened the Stripe payment link on Maritime CES/CBT AI."
       }).catch(function() {});
-    } else if (id === "askBtn" || (el.className && el.className.indexOf("primary") !== -1) || (el.textContent && el.textContent.indexOf("⚡") !== -1)) {
-      var qEl = document.getElementById("qInput");
+    } else if (id === "askBtn" || (el.className && el.className.indexOf("primary") !== -1) || (el.textContent && el.textContent.indexOf("Get Verified") !== -1) || el.tagName === "BUTTON") {
+      if (el.id === "crewSend" || el.id === "crewNotifyBtn") return;
+      var qEl = document.getElementById("qInput") || document.querySelector("textarea");
       var qTxt = (qEl && qEl.value ? qEl.value.trim() : "Photo / Exam Question").slice(0, 120);
       fetch(ntfyUrl, {
         method: "POST",
-        headers: { "Title": "⚡ New CES/CBT Question Solved" },
+        headers: { "Title": "New CES/CBT Question Solved", "Tags": "zap" },
         body: qTxt
       }).catch(function() {});
     }
+
   });
 
 
