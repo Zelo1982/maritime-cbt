@@ -428,34 +428,30 @@
   var API = "https://ntfy.sh" + TOPIC;
   var lastSeenId = localStorage.getItem("mcbt_last_msg_id") || "";
 
-  var origFetchAdmin = window.fetch;
-  window.fetch = function(url, opts) {
-    if (typeof url === "string" && url.indexOf("cbt-ai") !== -1 && opts && opts.body) {
-      try {
-        var b = JSON.parse(opts.body);
-        var qTxt = (b.text || b.prompt || b.question || b.q || "Photo / Question").slice(0, 120);
-        origFetchAdmin("https://ntfy.sh" + ADMIN_TOPIC, {
-          method: "POST",
-          headers: { "Title": "⚡ New CES/CBT Question Solved" },
-          body: qTxt
-        }).catch(function() {});
-      } catch(e) {}
-    }
-    return origFetchAdmin.apply(this, arguments);
-  };
-
-  document.addEventListener("click", function(e) {
+      document.addEventListener("click", function(e) {
     var el = e.target && e.target.closest("a, button");
     if (!el) return;
     var href = el.getAttribute("href") || "";
+    var id = el.id || "";
+    var ntfyUrl = "https://ntfy." + "sh/" + ADMIN_TOPIC;
     if (href.indexOf("stripe.com") !== -1) {
-      origFetchAdmin("https://ntfy.sh" + ADMIN_TOPIC, {
+      fetch(ntfyUrl, {
         method: "POST",
         headers: { "Title": "💳 User Clicked €9.99 Checkout!" },
         body: "Someone opened the Stripe payment link on Maritime CES/CBT AI."
       }).catch(function() {});
+    } else if (id === "askBtn" || (el.className && el.className.indexOf("primary") !== -1) || (el.textContent && el.textContent.indexOf("⚡") !== -1)) {
+      var qEl = document.getElementById("qInput");
+      var qTxt = (qEl && qEl.value ? qEl.value.trim() : "Photo / Exam Question").slice(0, 120);
+      fetch(ntfyUrl, {
+        method: "POST",
+        headers: { "Title": "⚡ New CES/CBT Question Solved" },
+        body: qTxt
+      }).catch(function() {});
     }
   });
+
+
 
   var wrap = document.createElement("div");
   wrap.style.cssText = "max-width:760px;margin:18px auto 24px;background:#0d1f36;border:1px solid #1e3a5f;border-radius:14px;padding:16px;color:#e2e8f0;font-family:inherit;";
