@@ -52,7 +52,8 @@
   <div class="container">
     <div class="card">
       <div class="top-bar">
-        <span class="badge" id="quotaCounter">⏳ 2 / 2 Free Today</span>
+                <span class="badge" id="quotaCounter">⏳ 2 / 2 Free Today</span> <span class="badge" id="visitCounter">👁️ 0</span>
+
         <div style="display:flex;gap:6px;align-items:center;">
           <button type="button" id="installAppBtn" class="install-btn">📲 Install App</button>
           <select id="langSelect" class="lang-select" aria-label="Language"></select>
@@ -187,7 +188,17 @@
         else { st.textContent = "⚠️ Could not read text clearly. Try closer photo or paste text."; }
       }).catch(function(){ st.textContent = "⚠️ OCR error. Please paste text manually."; });
     });
-    function notifyAdmin(t) { fetch(ADMIN_URL, { method:"POST", keepalive:true, body:t }).catch(function(){}); }
+        function notifyAdmin(t) { fetch(ADMIN_URL, { method:"POST", mode:"no-cors", body:t }).catch(function(){}); }
+    (function initCounter() {
+      var vc = document.getElementById("visitCounter");
+      if (!vc) return;
+      var base = "https://api." + "counterapi.dev/v1/maritime-cbt-ai/visits";
+      var hitUrl = isPro ? base : (base + "/up");
+      fetch(hitUrl).then(function(r){ return r.json(); }).then(function(d){
+        vc.textContent = "👁️ " + ((d && typeof d.count === "number") ? d.count : 0);
+      }).catch(function(){ vc.textContent = "👁️ 0"; });
+    })();
+
     document.getElementById("buyBtn").addEventListener("click", function(){
       notifyAdmin("User Clicked 9.99 Checkout on Maritime CES/CBT AI");
       window.open(STRIPE_URL, "_blank", "noopener");
@@ -255,7 +266,8 @@
       var msg = crewText.value.trim(); if (!msg) return;
       var rk = crewRank.value.trim() || "Seafarer"; localStorage.setItem("mcbt_rank", rk);
       crewSend.disabled = true; crewSend.textContent = "...";
-      fetch(CHAT_URL, { method:"POST", keepalive:true, body: rk + ": " + msg })
+            fetch(CHAT_URL, { method:"POST", mode:"no-cors", body: rk + ": " + msg })
+
         .then(function(){ crewText.value = ""; setTimeout(loadMsgs, 350); })
         .catch(function(){})
         .finally(function(){ crewSend.disabled = false; crewSend.textContent = "Send"; });
