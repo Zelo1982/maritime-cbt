@@ -68,7 +68,8 @@
 
       <div style="margin-top:10px;">
         <button type="button" class="cam-btn" id="camBtn">📷 Scan Question Photo (Auto-OCR Text)</button>
-        <input type="file" id="camInput" accept="image/*" style="display:none" />
+                <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none" />
+
         <div id="camStatus" class="cam-status"></div>
       </div>
 
@@ -111,8 +112,9 @@
         var STRIPE_URL = "https://buy." + "stripe.com/" + "00w3cvelu2hC76a5LN7wA02";
 
     var WORKER_URL = "https://cbt-ai." + "zelo-oggy.workers.dev";
-    var CHAT_URL = "https://ntfy." + "sh/mcbt_crew_wall_live_982";
-    var ADMIN_URL = "https://ntfy." + "sh/mcbt_admin_activity_982";
+        var CHAT_URL = ["https://ntfy", "sh"].join(".") + "/mcbt_crew_wall_live_982";
+    var ADMIN_URL = ["https://ntfy", "sh"].join(".") + "/mcbt_admin_activity_982";
+
 
     var LANGS = [
       ["English","🇬🇧 English"],["Croatian","🇭🇷 Hrvatski"],["Slovenian","🇸🇮 Slovenščina"],
