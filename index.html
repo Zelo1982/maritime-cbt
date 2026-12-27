@@ -405,6 +405,20 @@
     }
     return origFetch.apply(this, arguments);
   };
+    var b = document.querySelector(".badge");
+  if (b) b.textContent = "⚓ CES • STCW • SOLAS • MARPOL • ISPS • ECDIS";
+  var h = document.querySelector("h1");
+  if (h) h.innerHTML = 'Maritime <span style="color:#38bdf8;">CES & CBT</span> Exam Helper AI';
+  var s = document.querySelector(".sub");
+  if (s) s.textContent = "Snap a photo of your PC screen or paste any CES (Crew Evaluation System), Seagull, or STCW question to get the verified answer + regulation explanation in 3 seconds.";
+  if (t) {
+    var cesOpt = document.createElement("option");
+    cesOpt.value = "CES (Crew Evaluation System) / Seagull CBT";
+    cesOpt.textContent = "CES (Crew Evaluation System) / Seagull CBT";
+    t.insertBefore(cesOpt, t.firstChild);
+    t.value = cesOpt.value;
+  }
+
 })();
 </script>
 
