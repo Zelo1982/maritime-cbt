@@ -277,66 +277,30 @@
     crewText.addEventListener("keydown", function(e) { if (e.key === "Enter") sendMsg(); });
     loadMsgs(); setInterval(loadMsgs, 12000);
 
-    var LANG_CODES = {
-      "English":"en","Croatian":"hr","Slovenian":"sl","Montenegrin":"sr","Serbian":"sr","Bosnian":"bs",
-      "Macedonian":"mk","Romanian":"ro","Bulgarian":"bg","Italian":"it","Filipino (Tagalog)":"tl",
-      "Hindi":"hi","Bengali":"bn","Russian":"ru","Ukrainian":"uk","Chinese (Simplified)":"zh-CN",
-      "Swahili (East Africa)":"sw","French (West Africa & EU)":"fr","Portuguese (Africa & Brazil)":"pt",
-      "Afrikaans (South Africa)":"af","Arabic (North Africa & ME)":"ar","Indonesian":"id",
-      "Vietnamese":"vi","Burmese (Myanmar)":"my","Spanish":"es","Greek":"el","Turkish":"tr",
-      "Polish":"pl","German":"de","Korean":"ko"
-    };
-    var ORIGINALS = {};
-    function getUiNodes() {
-      return [
-        document.querySelector("h1"), document.querySelector(".sub"),
-        document.querySelector("label[for='examSelect']"), document.getElementById("camBtn"),
-        document.querySelector("label[for='qInput']"), document.getElementById("solveBtn"),
-        document.querySelector("#upgradeBox h3"), document.getElementById("buyBtn"),
-        document.querySelector(".card:nth-child(2) strong"),
-        document.querySelector(".card:nth-child(3) div[style*='font-size:17px']")
-      ].filter(Boolean);
-    }
-    getUiNodes().forEach(function(el, i) { ORIGINALS[i] = el.textContent; });
-    ORIGINALS.ph = qInput.placeholder;
-
+        var LC = {"English":"en","Croatian":"hr","Slovenian":"sl","Montenegrin":"sr","Serbian":"sr","Bosnian":"bs","Macedonian":"mk","Romanian":"ro","Bulgarian":"bg","Italian":"it","Filipino (Tagalog)":"tl","Hindi":"hi","Bengali":"bn","Russian":"ru","Ukrainian":"uk","Chinese (Simplified)":"zh-CN","Swahili (East Africa)":"sw","French (West Africa & EU)":"fr","Portuguese (Africa & Brazil)":"pt","Afrikaans (South Africa)":"af","Arabic (North Africa & ME)":"ar","Indonesian":"id","Vietnamese":"vi","Burmese (Myanmar)":"my","Spanish":"es","Greek":"el","Turkish":"tr","Polish":"pl","German":"de","Korean":"ko"};
+    var NODES = [document.querySelector("h1"),document.querySelector(".sub"),document.querySelector("label[for='examSelect']"),document.getElementById("camBtn"),document.querySelector("label[for='qInput']"),document.getElementById("solveBtn"),document.querySelector("#upgradeBox h3"),document.getElementById("buyBtn"),document.querySelector(".card:nth-child(2) strong"),document.querySelector(".card:nth-child(3) div[style*='font-size:17px']")];
+    var ORIG = NODES.map(function(n){ return n ? n.textContent : ""; }), ORIG_PH = qInput.placeholder;
     function translateUI() {
-      var lang = langSelect.value;
-      var code = LANG_CODES[lang] || "en";
-      var nodes = getUiNodes();
-      if (code === "en") {
-        nodes.forEach(function(el, i) { el.textContent = ORIGINALS[i]; });
-        qInput.placeholder = ORIGINALS.ph;
-        return;
-      }
-      var cacheKey = "mcbt_ui_tr_" + code;
-      var cached = localStorage.getItem(cacheKey);
-      if (cached) {
-        try {
-          var arr = JSON.parse(cached);
-          nodes.forEach(function(el, i) { if (arr[i]) el.textContent = arr[i]; });
-          if (arr.ph) qInput.placeholder = arr.ph;
-          return;
-        } catch(e) {}
-      }
-      var allTexts = nodes.map(function(el, i) { return ORIGINALS[i]; }).concat([ORIGINALS.ph]);
-      var joined = allTexts.join("\n|||\n");
-                  var trApi = ["https://translate", "googleapis", "com"].join(".") + "/translate_a/single?client=gtx&sl=en&tl=";
-
-
-      fetch(trApi + encodeURIComponent(code) + "&dt=t&q=" + encodeURIComponent(joined))
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-          var full = data[0].map(function(x) { return x[0]; }).join("");
-          var parts = full.split("|||").map(function(s) { return s.trim(); });
-          var saved = {};
-          nodes.forEach(function(el, i) { if (parts[i]) { el.textContent = parts[i]; saved[i] = parts[i]; } });
-          if (parts[nodes.length]) { qInput.placeholder = parts[nodes.length]; saved.ph = parts[nodes.length]; }
-          localStorage.setItem(cacheKey, JSON.stringify(saved));
-        }).catch(function() {});
+      var code = LC[langSelect.value] || "en";
+      if (code === "en") { NODES.forEach(function(n,i){ if(n) n.textContent = ORIG[i]; }); qInput.placeholder = ORIG_PH; return; }
+      var api = ["https://translate","googleapis","com"].join(".") + "/translate_a/single?client=gtx&sl=en&dt=t&tl=" + encodeURIComponent(code) + "&q=";
+      NODES.forEach(function(n, i) {
+        if (!n || !ORIG[i]) return;
+        var k = "tr_" + code + "_" + i, c = localStorage.getItem(k);
+        if (c) { n.textContent = c; return; }
+        fetch(api + encodeURIComponent(ORIG[i])).then(function(r){ return r.json(); }).then(function(d){
+          var t = d[0].map(function(x){ return x[0]; }).join("");
+          if (t) { n.textContent = t; localStorage.setItem(k, t); }
+        }).catch(function(){});
+      });
+      fetch(api + encodeURIComponent(ORIG_PH)).then(function(r){ return r.json(); }).then(function(d){
+        var t = d[0].map(function(x){ return x[0]; }).join("");
+        if (t) qInput.placeholder = t;
+      }).catch(function(){});
     }
     langSelect.addEventListener("change", translateUI);
     if (langSelect.value !== "English") translateUI();
+
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function() {});
   })();
