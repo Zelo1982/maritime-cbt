@@ -250,7 +250,8 @@
     crewRank.value = localStorage.getItem("mcbt_rank") || "";
     function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
     function loadMsgs() {
-      fetch(CHAT_URL + "/json?poll=1&since=all").then(function(r){ return r.text(); }).then(function(txt){
+            fetch(CHAT_URL + "/json?poll=1&since=all&_t=" + Date.now()).then(function(r){ return r.text(); }).then(function(txt){
+
         var items = [];
         txt.trim().split("\n").filter(Boolean).forEach(function(l){ try{ var o=JSON.parse(l); if(o.event==="message" && o.message) items.push(o); }catch(e){} });
         if (!items.length) { crewMsgs.innerHTML = '<div style="color:#64748b;">No messages yet. Be the first seafarer to post!</div>'; return; }
@@ -269,7 +270,8 @@
       var rk = crewRank.value.trim() || "Seafarer"; localStorage.setItem("mcbt_rank", rk);
       crewSend.disabled = true; crewSend.textContent = "...";
       fetch(CHAT_URL, { method: "POST", body: rk + ": " + msg })
-        .then(function() { crewText.value = ""; setTimeout(loadMsgs, 400); })
+                .then(function() { crewText.value = ""; setTimeout(loadMsgs, 900); })
+
         .catch(function() {})
         .finally(function() { crewSend.disabled = false; crewSend.textContent = "Send"; });
     }
