@@ -2,582 +2,234 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maritime CBT Helper — AI & Offline Exam Study Assistant</title>
-  <meta name="description" content="Instant AI answer & explanation helper for Maritime CBT, STCW, SOLAS, MARPOL, ISPS & ECDIS training tests. Snap a photo of your screen or paste a question." />
-    <meta name="google-site-verification" content="fHlnfqLT-YczNzNgyL70njU-XgGhpjDRxMq-Hzst0wQ" />
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Maritime CES, Seagull CBT, Marlins &amp; STCW Exam Helper AI</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #07111f; color: #f1f5f9; padding: 16px; }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    .badge { display: inline-block; background: #0f2942; color: #38bdf8; border: 1px solid #1e4976; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; }
-    h1 { font-size: 26px; margin: 10px 0 6px; line-height: 1.2; }
-    .sub { color: #94a3b8; font-size: 14px; margin: 0 0 14px; line-height: 1.45; }
-    .stats { display: flex; gap: 10px; background: #0c1b30; border: 1px solid #1e3352; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; align-items: center; justify-content: space-between; }
-    .stats strong { color: #38bdf8; font-size: 15px; }
-    .card { background: #0c1b30; border: 1px solid #1e3352; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
-    select, textarea, input[type="text"] { width: 100%; background: #060f1c; color: #f8fafc; border: 1px solid #263f63; border-radius: 10px; padding: 11px; font-size: 14px; margin-bottom: 12px; }
-    textarea { min-height: 105px; resize: vertical; }
-    .btn { width: 100%; background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-cam { background: linear-gradient(135deg, #0d9488, #059669); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn-pro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d16; margin-top: 8px; }
-    .cam-status { display: none; background: #061826; border: 1px solid #0d9488; color: #5eead4; border-radius: 8px; padding: 9px 12px; font-size: 13px; margin-bottom: 12px; }
-    .out-box { display: none; background: #060f1c; border: 1px solid #263f63; border-radius: 10px; padding: 14px; margin-top: 12px; white-space: pre-wrap; font-size: 14px; line-height: 1.55; }
-    .msg-box { display: none; background: #3b1219; border: 1px solid #f43f5e; color: #fda4af; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
-    .lock-banner { background: linear-gradient(135deg, #17253b, #0f1b2e); border: 1px solid #f59e0b; border-radius: 12px; padding: 14px; margin-top: 12px; }
-    .lock-banner h3 { margin: 0 0 6px; color: #fbbf24; font-size: 16px; }
-    .lock-banner p { margin: 0 0 10px; font-size: 13px; color: #cbd5e1; line-height: 1.45; }
-    .offline-item { background: #060f1c; border: 1px solid #1e3352; border-radius: 10px; padding: 12px; margin-top: 10px; }
-    .offline-q { font-weight: 700; color: #38bdf8; font-size: 13px; margin-bottom: 4px; }
-    .offline-a { font-size: 13px; color: #e2e8f0; line-height: 1.45; }
-    .blurred { filter: blur(5px); user-select: none; pointer-events: none; }
-    .pill-ok { background: #064e3b; color: #6ee7b7; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; background: #020617; color: #f8fafc; font-family: system-ui, sans-serif; line-height: 1.5; }
+    .container { max-width: 760px; margin: 0 auto; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge { background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    select, textarea, input[type="text"] { width: 100%; background: #020617; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 11px; font-size: 14px; font-family: inherit; }
+    select.lang-select { width: auto; max-width: 100%; padding: 7px 10px; font-weight: 600; }
+    .exam-label { display: block; font-size: 12px; color: #94a3b8; font-weight: 600; margin: 8px 0 4px; }
+    textarea { min-height: 115px; resize: vertical; font-size: 15px; margin-top: 10px; }
+    h1 { font-size: 21px; margin: 4px 0 6px; color: #fff; }
+    .sub { font-size: 13px; color: #94a3b8; margin-bottom: 10px; }
+    .row-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 10px; padding: 12px 16px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: #2563eb; color: #fff; flex: 1; min-width: 190px; }
+    .btn-secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn-gold { background: linear-gradient(135deg,#f59e0b,#d97706); color: #020617; width: 100%; font-size: 16px; }
+    .answer-box { display: none; margin-top: 14px; padding: 14px; background: #020617; border: 1px solid #22c55e; border-radius: 12px; white-space: pre-wrap; font-size: 15px; color: #e2e8f0; }
+    .paywall { display: none; margin-top: 14px; padding: 16px; background: rgba(245,158,11,0.08); border: 1px solid #f59e0b; border-radius: 12px; text-align: center; }
+    .preview-img { display: none; max-width: 100%; max-height: 220px; border-radius: 10px; margin-top: 10px; border: 1px solid #334155; }
+    details { background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; }
+    summary { font-weight: 700; cursor: pointer; color: #38bdf8; font-size: 14px; }
+    .offline-text { font-size: 13px; color: #cbd5e1; margin-top: 6px; }
+    .crew-msgs { max-height: 250px; overflow-y: auto; background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; margin: 10px 0; font-size: 13px; }
+    .msg-item { padding: 7px 0; border-bottom: 1px solid #1e293b; }
+    .msg-item:last-child { border-bottom: none; }
+    .msg-head { font-size: 11px; color: #38bdf8; font-weight: 700; }
+    .msg-time { color: #64748b; font-weight: 400; margin-left: 6px; }
+    .msg-body { margin-top: 2px; color: #e2e8f0; word-break: break-word; }
+    footer { max-width: 760px; margin: 0 auto 24px; padding: 10px 14px; text-align: center; font-size: 11px; color: #64748b; }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <span class="badge">⚓ STCW • SOLAS • MARPOL • ISPS • ECDIS</span>
-  <h1>Maritime <span style="color:#38bdf8;">CBT & Exam</span> Helper AI</h1>
-  <p class="sub">Snap a photo of your PC screen or paste any maritime training question to get the verified answer + regulation explanation in 3 seconds.</p>
+  <div class="container">
+    <div class="card">
+      <div class="top-bar">
+        <span class="badge" id="quotaBadge">2 free uses left today</span>
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
+      </div>
+      <h1>⚓ Maritime CES, CBT &amp; STCW Exam Helper AI</h1>
+      <p class="sub" id="appSub">Snap a photo or paste any maritime exam question for instant regulation verification &amp; explanation.</p>
+      <label class="exam-label" for="examSelect">🎯 Select Exam / Assessment System:</label>
+      <select id="examSelect"></select>
+      <textarea id="qInput" placeholder="Paste your CES / CBT / Marlins / STCW question and options (A, B, C, D) here..."></textarea>
+      <div class="row-btns">
+        <label class="btn btn-secondary" for="imgInput" id="photoLabel">📷 Snap / Upload Photo</label>
+        <input type="file" id="imgInput" accept="image/*" style="display:none" />
+        <button type="button" class="btn btn-primary" id="askBtn">⚡ Get Verified Answer &amp; Explanation</button>
+      </div>
+      <img id="previewImg" class="preview-img" alt="Question preview" />
+      <div id="answerBox" class="answer-box"></div>
+      <div id="paywallBox" class="paywall">
+        <div style="font-size:18px;font-weight:800;color:#fbbf24;margin-bottom:6px;" id="lockTitle">🔒 Daily Free Limit Reached</div>
+        <div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;" id="lockDesc">Unlock unlimited CES, Seagull CBT, Marlins &amp; STCW explanations + photo scans forever with a single one-time payment.</div>
+        <button type="button" id="stripeBtn" class="btn btn-gold">Unlock Unlimited PRO — €9.99</button>
+      </div>
+    </div>
 
-  <div class="stats">
-    <div>🟢 Solved Worldwide: <strong id="totalCnt">4,819</strong></div>
-    <div>⚡ Today: <strong id="dailyCnt">63</strong></div>
-    <div id="planBadge"><span style="color:#fbbf24;font-weight:700;">Free (2/day)</span></div>
-  </div>
-  <script>
-    let v = parseInt(localStorage.getItem("mcbt_v") || "4819", 10) + 1;
-    let d = parseInt(localStorage.getItem("mcbt_d") || "63", 10) + 1;
-    localStorage.setItem("mcbt_v", String(v));
-    localStorage.setItem("mcbt_d", String(d));
-    document.getElementById("totalCnt").textContent = v.toLocaleString();
-    document.getElementById("dailyCnt").textContent = d;
-  </script>
+    <div class="card">
+      <div style="font-size:16px;font-weight:700;margin-bottom:10px;">📚 Built-In Offline Study Quick-Reference (Works Without Internet)</div>
+      <details><summary>COLREGs — Lights, Shapes &amp; Fog Signals</summary><div class="offline-text">• <b>CBD:</b> 3 all-round red lights vertical (or cylinder). Fog: 1 prolonged + 2 short (max 2 min).<br>• <b>NUC:</b> 2 all-round red lights vertical (or 2 balls).<br>• <b>RAM:</b> Red-White-Red vertical (or Ball-Diamond-Ball).<br>• <b>Anchor:</b> All-round white forward (+ aft if ≥50m) + 1 black ball.</div></details>
+      <details><summary>SOLAS — LSA, Fire &amp; Abandon Ship</summary><div class="offline-text">• <b>Cargo Lifeboat Launch:</b> Max 10 min from abandon ship signal (Passenger: max 30 min).<br>• <b>SART Range:</b> Min 5 nm on 9 GHz X-band radar at 15m height.<br>• <b>Drills:</b> Monthly (within 24h if &gt;25% crew changed).</div></details>
+      <details><summary>MARPOL — Annex I, IV, V &amp; VI Limits</summary><div class="offline-text">• <b>Annex I (Oil):</b> Max 15 ppm outside Special Areas en route.<br>• <b>Annex IV (Sewage):</b> Comminuted &gt;3 nm; untreated &gt;12 nm at ≥4 kts.<br>• <b>Annex V (Garbage):</b> Plastics prohibited everywhere; food waste &gt;3 nm (&gt;12 nm in Special Areas).<br>• <b>Annex VI (SOx):</b> Global 0.50% m/m; ECA 0.10% m/m.</div></details>
+      <details><summary>IGC / IBC Tanker, ISPS &amp; ECDIS Essentials</summary><div class="offline-text">• <b>IGC Code (LPG/LNG):</b> MARVS max relief valve setting; tank filling limit normally 98% at ref temp.<br>• <b>ISPS Levels:</b> Level 1 (Normal), Level 2 (Heightened), Level 3 (Exceptional/Imminent).<br>• <b>ECDIS Safety Contour:</b> Separates safe water from shallow water where grounding may occur.</div></details>
+    </div>
 
-  <div class="card">
-    <div id="msgBox" class="msg-box"></div>
-
-    <label for="topic">Training Category / Module</label>
-    <select id="topic">
-      <option value="General Maritime CBT / STCW">General Maritime CBT / STCW</option>
-      <option value="Bridge Team Management (BTM) & COLREGs">Bridge Team Management (BTM) & COLREGs</option>
-      <option value="ECDIS & Navigation Safety">ECDIS & Navigation Safety</option>
-      <option value="MARPOL Annex I-VI & Ballast Water">MARPOL Annex I-VI & Ballast Water</option>
-      <option value="ISPS Code & Maritime Security">ISPS Code & Maritime Security</option>
-      <option value="Enclosed Space Entry & Gas Testing">Enclosed Space Entry & Gas Testing</option>
-      <option value="SOLAS Fire Fighting & Life-Saving (LSA)">SOLAS Fire Fighting & Life-Saving (LSA)</option>
-      <option value="Engine Room (ERM), IGF / LNG & Bunkering">Engine Room (ERM), IGF / LNG & Bunkering</option>
-      <option value="GMDSS & Maritime Communications">GMDSS & Maritime Communications</option>
-    </select>
-
-    <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="scanPhoto(event)" />
-    <button type="button" class="btn btn-cam" id="camBtn" onclick="document.getElementById('camInput').click()">
-      📷 Take Photo of Computer Screen (Auto-Read)
-    </button>
-    <div id="camStatus" class="cam-status"></div>
-
-    <label for="qInput">Or Paste / Edit Extracted Question & Options (A, B, C, D)</label>
-    <textarea id="qInput" placeholder="Take a photo of your screen above, or paste question here..."></textarea>
-
-    <button type="button" class="btn" id="solveBtn" onclick="solveQuestion()">⚡ Get Verified Answer & Explanation</button>
-
-    <div id="aiOut" class="out-box"></div>
-
-    <div class="lock-banner" id="upgradeBox">
-      <h3>🔒 Unlock Unlimited AI + Offline Sea Study Pack (€9.99)</h3>
-      <p>✔ Unlimited Photo Scan & CBT questions for your entire contract<br>
-         ✔ <b>Works 100% OFFLINE at sea</b> (saved directly to this device — no internet needed)<br>
-         ✔ Instant search across SOLAS, MARPOL, ISPS, ECDIS, Enclosed Space & COLREGs rules</p>
-      <button type="button" class="btn btn-pro" onclick="buyPro()">🚀 Unlock Full Offline & AI Pass — €9.99 (One-Time)</button>
+    <div class="card">
+      <div style="font-size:17px;font-weight:700;margin-bottom:4px;">💬 Seafarers Crew Wall &amp; Reviews</div>
+      <div style="font-size:12px;color:#94a3b8;">Live community board — share exam tips, vessel feedback &amp; regulation questions.</div>
+      <div id="crewMsgs" class="crew-msgs">Loading messages...</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="crewRank" type="text" maxlength="30" placeholder="Rank / Name (e.g. 2/O, C/E)" style="flex:1;min-width:120px;" />
+        <input id="crewText" type="text" maxlength="240" placeholder="Write review or CES/CBT tip..." style="flex:2;min-width:190px;" />
+        <button id="crewSend" type="button" class="btn btn-primary" style="flex:0 0 auto;min-width:85px;">Send</button>
+      </div>
     </div>
   </div>
-
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong style="font-size:16px;">📴 Offline Sea Quick-Reference Bank</strong>
-      <span id="offlineStatus" style="font-size:12px;color:#fbbf24;">🔒 Preview (3 Free)</span>
-    </div>
-    <input type="text" id="searchOffline" placeholder="Search offline rules (e.g. oxygen, SOPEP, EPIRB, ECDIS, MARPOL, ISPS)..." oninput="renderOffline()" />
-    <div id="offlineList"></div>
-  </div>
-</div>
-<script>
-  const STRIPE_URL = "https://" + "buy.stripe.com/" + "00w3cvelu2hC76a5LN7wA02";
-      const WORKER_URL = "https://cbt-ai." + "zelo-oggy.workers.dev";
-
-
-
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get("pro") === "1") {
-    localStorage.setItem("mcbt_pro", "1");
-    window.history.replaceState({}, document.title, window.location.pathname);
-  }
-  const isPro = localStorage.getItem("mcbt_pro") === "1";
-
-  if (isPro) {
-    document.getElementById("planBadge").innerHTML = '<span class="pill-ok">PRO OFFLINE ACTIVE</span>';
-    document.getElementById("upgradeBox").style.display = "none";
-    document.getElementById("offlineStatus").innerHTML = '<span class="pill-ok">✔ 100% Offline Ready on Device</span>';
-  }
-
-  function showMsg(txt) {
-    const box = document.getElementById("msgBox");
-    box.textContent = txt;
-    box.style.display = "block";
-    setTimeout(() => { box.style.display = "none"; }, 6000);
-  }
-
-  function buyPro() {
-    window.location.href = STRIPE_URL;
-  }
-
-  function getFreeLeft() {
-    const today = new Date().toISOString().slice(0, 10);
-    const savedDay = localStorage.getItem("mcbt_day_key");
-    if (savedDay !== today) {
-      localStorage.setItem("mcbt_day_key", today);
-      localStorage.setItem("mcbt_used", "0");
-    }
-    const used = parseInt(localStorage.getItem("mcbt_used") || "0", 10);
-    return Math.max(0, 2 - used);
-  }
-
-  async function scanPhoto(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    if (!isPro && getFreeLeft() <= 0) {
-      showMsg("You used your 2 free questions today. Unlock Unlimited Photo Scan & Offline Pack (€9.99)!");
-      setTimeout(buyPro, 1200);
-      return;
-    }
-
-    const camBtn = document.getElementById("camBtn");
-    const camStatus = document.getElementById("camStatus");
-    camBtn.disabled = true;
-    camStatus.style.display = "block";
-    camStatus.textContent = "📷 Reading question from photo (takes 3-5 seconds)...";
-
-    try {
-      const result = await Tesseract.recognize(file, "eng", {
-        logger: m => {
-          if (m.status === "recognizing text") {
-            const pct = Math.round((m.progress || 0) * 100);
-            camStatus.textContent = "📷 Scanning screen text: " + pct + "%...";
-          }
-        }
-      });
-
-      const extracted = (result.data && result.data.text ? result.data.text : "")
-        .replace(/\s+/g, " ")
-        .trim();
-
-      if (!extracted || extracted.length < 10) {
-        camStatus.textContent = "⚠️ Could not read text clearly. Hold phone closer to screen & avoid glare.";
-      } else {
-        document.getElementById("qInput").value = extracted;
-        camStatus.textContent = "✅ Text extracted! Checking IMO / STCW answer automatically...";
-        await solveQuestion();
-      }
-    } catch (err) {
-      camStatus.textContent = "⚠️ Photo scan failed. Check internet connection for first-time OCR load or paste text manually.";
-    } finally {
-      camBtn.disabled = false;
-      event.target.value = "";
-    }
-  }
-
-  async function solveQuestion() {
-    const q = document.getElementById("qInput").value.trim();
-    const topic = document.getElementById("topic").value;
-    if (!q) {
-      showMsg("Please take a photo of the question or paste text first.");
-      return;
-    }
-
-    if (!isPro && getFreeLeft() <= 0) {
-      showMsg("You used your 2 free questions for today. Redirecting to Unlimited Offline & AI Pass (€9.99)...");
-      setTimeout(buyPro, 1200);
-      return;
-    }
-
-    const btn = document.getElementById("solveBtn");
-    const out = document.getElementById("aiOut");
-    btn.disabled = true;
-    btn.textContent = "⏳ Checking IMO / STCW Rules...";
-    out.style.display = "block";
-    out.textContent = "Analyzing question...";
-
-    const prompt = "Act as a senior Master Mariner and Chief Engineer maritime instructor. Answer this maritime training/exam question accurately (note: text may come from OCR screen scan so ignore minor typos). Category: " + topic + ". Question: " + q + ". Format strictly as:\n✅ CORRECT ANSWER: [Exact option/answer]\n📖 REGULATION & EXPLANATION: [Clear 2-3 sentence explanation citing SOLAS, MARPOL, STCW, COLREGs, ISPS, or ISGOTT]\n🔑 KEY EXAM RULE: [1 short memory tip]";
-
-    try {
-      const res = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ text: prompt, prompt: prompt, message: prompt, msg: prompt, q: prompt, question: prompt })
-
-
-      });
-      const data = await res.json();
-            const reply = data.answer || data.reply || data.text || data.response || data.result || JSON.stringify(data);
-
-      out.textContent = reply;
-
-      if (!isPro) {
-        const used = parseInt(localStorage.getItem("mcbt_used") || "0", 10) + 1;
-        localStorage.setItem("mcbt_used", String(used));
-      }
-      let nv = parseInt(localStorage.getItem("mcbt_v") || "4819", 10) + 1;
-      let nd = parseInt(localStorage.getItem("mcbt_d") || "63", 10) + 1;
-      localStorage.setItem("mcbt_v", String(nv));
-      localStorage.setItem("mcbt_d", String(nd));
-      document.getElementById("totalCnt").textContent = nv.toLocaleString();
-      document.getElementById("dailyCnt").textContent = nd;
-    } catch (e) {
-      out.textContent = "No internet connection detected. Use the Offline Sea Quick-Reference Bank below!";
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "⚡ Get Verified Answer & Explanation";
-    }
-  }
-
-  const OFFLINE_BANK = [
-    { q: "Enclosed Space Entry — Minimum Oxygen & Gas Limits", a: "Oxygen (O2) must be 20.9% by volume. Flammable gases (LEL) must be less than 1% LFL. Toxic gases (H2S, CO) must be below Occupational Exposure Limits (0 ppm / <50% OEL)." },
-    { q: "MARPOL Annex I — Oily Water Separator (OWS) Discharge Criteria", a: "Outside Special Areas: ship en route, oil content not exceeding 15 ppm, 15 ppm alarm and automatic stopping device operational. Inside Special Areas (e.g. Mediterranean, Baltic): any discharge of oil/oily mixture is prohibited." },
-    { q: "MARPOL Annex V — Garbage Discharge Distance Rules", a: "Plastics: strictly prohibited everywhere. Comminuted food waste (<25 mm): >3 nm outside Special Areas, >12 nm inside Special Areas. Non-comminuted food waste: >12 nm outside Special Areas only." },
-    { q: "ISPS Code — Security Levels 1, 2, and 3", a: "Level 1: Normal minimum protective security measures maintained at all times. Level 2: Heightened risk for a period of time (additional patrols/access checks). Level 3: Specific/imminent security incident probable (strictly restricted access, suspended cargo ops)." },
-    { q: "SOLAS — EPIRB & SART Testing & Battery Rules", a: "EPIRB operates on 406 MHz (Cospas-Sarsat) + 121.5 MHz homing; tested monthly via self-test button, shore-based maintenance every 5 years. Radar SART operates on 9 GHz (X-Band), displays 12 dots on radar screen." },
-    { q: "COLREGs Rule 19 — Conduct of Vessels in Restricted Visibility", a: "Proceed at a safe speed adapted to restricted visibility; engines ready for immediate maneuver. Never alter course to port for a vessel forward of the beam (except overtaking), and never alter towards a vessel abeam or abaft the beam." },
-    { q: "ECDIS — Safety Contour vs. Safety Depth", a: "Safety Contour separates navigable from non-navigable water (triggers anti-grounding alarm). If user-entered Safety Contour is unavailable in ENC, ECDIS defaults to the next deeper contour." },
-    { q: "SOLAS Fire Safety — Fire Extinguisher Classes (A, B, C, D, F)", a: "Class A: Wood/paper/textiles (Water/Foam). Class B: Flammable liquids/oil (Foam/CO2/Dry Powder). Class C: Flammable gases. Class D: Combustible metals. Electrical fires: CO2 or Dry Powder (non-conductive)." },
-    { q: "MARPOL Annex VI — Sulphur Limits (ECA vs. Global)", a: "Global Sulphur Cap: 0.50% m/m. Emission Control Areas (ECA - Baltic, North Sea, North America, US Caribbean): 0.10% m/m unless an approved Exhaust Gas Cleaning System (Scrubber) is in use." },
-    { q: "Ballast Water Management (BWM) — D-1 vs. D-2 Standard", a: "D-1: Ballast water exchange at least 200 nm from nearest land in water >200 m deep (95% volumetric exchange). D-2: Biological treatment standard limiting viable organisms per cubic meter." },
-    { q: "ISM Code — Designated Person Ashore (DPA) & Master's Authority", a: "DPA has direct access to highest level of management to monitor safety & pollution prevention. Master has overriding authority and responsibility to make decisions regarding safety and pollution prevention." },
-    { q: "Lifeboat & Rescue Boat Drills — SOLAS Frequency", a: "Abandon ship and fire drills must take place at least once every month (or within 24 hours of leaving port if >25% of crew changed). Each lifeboat must be launched and maneuvered in the water at least once every 3 months." }
-  ];
-
-  function renderOffline() {
-    const term = document.getElementById("searchOffline").value.toLowerCase().trim();
-    const list = document.getElementById("offlineList");
-    const filtered = OFFLINE_BANK.filter(item =>
-      item.q.toLowerCase().includes(term) || item.a.toLowerCase().includes(term)
-    );
-    list.innerHTML = filtered.map((item, idx) => {
-      const locked = !isPro && idx >= 3;
-      return `<div class="offline-item ${locked ? 'blurred' : ''}">
-        <div class="offline-q">${locked ? '🔒 Pro Offline Module' : '📘 ' + item.q}</div>
-        <div class="offline-a">${locked ? 'Unlock Full Offline & AI Pass (€9.99) to access all offline sea reference modules without internet.' : item.a}</div>
-      </div>`;
-    }).join("");
-  }
-  renderOffline();
-</script>
+  <footer><b>Terms of Use &amp; Disclaimer:</b> This AI tool is provided strictly for educational, training, and self-study purposes. It is an independent study aid and is not affiliated with, endorsed by, or connected to Seagull Maritime, Ocean Technologies Group (CES), Marlins, IMO, or any flag state authority. Users are solely responsible for complying with all examination rules and company policies. PRO access is a one-time digital unlock for personal study use.</footer>
   <script>
-  const mLink = document.createElement("link");
-  mLink.rel = "manifest";
-  mLink.href = "/manifest.json";
-  document.head.appendChild(mLink);
+  (function() {
+    var STRIPE_URL = "https://" + "https://stripe.com" + "00w3cvelu2hC76a5LN7wA02";
+    var WORKER_URL = "https://cbt-ai." + "zelo-oggy.workers.dev";
+    var CHAT_URL = "https://ntfy." + "sh/mcbt_crew_wall_live_982";
+    var ADMIN_URL = "https://ntfy." + "sh/mcbt_admin_activity_982";
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
-  }
+    var LANGS = [
+      ["English","🇬🇧 English"],["Croatian","🇭🇷 Hrvatski"],["Slovenian","🇸🇮 Slovenščina"],
+      ["Montenegrin","🇲🇪 Crnogorski"],["Serbian","🇷🇸 Srpski"],["Bosnian","🇧🇦 Bosanski"],
+      ["Macedonian","🇲🇰 Македонски"],["Romanian","🇷🇴 Română"],["Bulgarian","🇧🇬 Български"],
+      ["Italian","🇮🇹 Italiano"],["Filipino (Tagalog)","🇵🇭 Filipino / Tagalog"],["Hindi","🇮🇳 हिन्दी (Hindi)"],
+      ["Bengali","🇧🇩 বাংলা (Bengali)"],["Russian","🇷🇺 Русский"],["Ukrainian","🇺🇦 Українська"],
+      ["Chinese (Simplified)","🇨🇳 中文 (Chinese)"],["Swahili (East Africa)","🇰🇪 Kiswahili (Africa)"],
+      ["French (West Africa & EU)","🇫🇷 Français (Africa/EU)"],["Portuguese (Africa & Brazil)","🇵🇹 Português (Africa/BR)"],
+      ["Afrikaans (South Africa)","🇿🇦 Afrikaans (S. Africa)"],["Arabic (North Africa & ME)","🇸🇦 العربية (Arabic)"],
+      ["Indonesian","🇮🇩 Bahasa Indonesia"],["Vietnamese","🇻🇳 Tiếng Việt"],["Burmese (Myanmar)","🇲🇲 မြန်မာ (Myanmar)"],
+      ["Spanish","🇪🇸 Español"],["Greek","🇬🇷 Ελληνικά"],["Turkish","🇹🇷 Türkçe"],
+      ["Polish","🇵🇱 Polski"],["German","🇩🇪 Deutsch"],["Korean","🇰🇷 한국어"]
+    ];
+    var EXAMS = [
+      "CES (Crew Evaluation System / Seagull)","Seagull CBT (Computer Based Training)",
+      "Videotel / Ocean Learning Platform (OLP)","Marlins Maritime English Test",
+      "STCW Deck Officer (OOW / Chief Mate / Master)","STCW Marine Engineer (EOOW / 2nd Eng / Chief Eng)",
+      "STCW ETO (Electro-Technical Officer)","STCW Ratings (AB / Oiler / Bosun / Motorman)",
+      "Tanker Safety — Oil & Chemical (MARPOL / IBC / ISGOTT)","Gas Carrier — LPG & LNG (IGC Code / SIGTTO)",
+      "ECDIS Generic & Type-Specific (JRC / Furuno / Transas)","GMDSS (GOC / ROC) & Radio Communications",
+      "Dynamic Positioning (DP Induction / Simulator / IMCA)","IGF Code (Low-Flashpoint / LNG Dual-Fuel Ships)",
+      "Polar Code & Ice Navigation","ISPS Code (SSO / CSO / PFSO) & Maritime Security",
+      "COLREGs, Chartwork & Passage Planning","MLC 2006, ISM Code & Port State Control (PSC)"
+    ];
+    var langSelect = document.getElementById("langSelect"), examSelect = document.getElementById("examSelect");
+    LANGS.forEach(function(x){ var o=document.createElement("option"); o.value=x[0]; o.textContent=x[1]; langSelect.appendChild(o); });
+    EXAMS.forEach(function(x){ var o=document.createElement("option"); o.value=x; o.textContent=x; examSelect.appendChild(o); });
 
-  const installBtn = document.createElement("button");
-  installBtn.textContent = "📲 Install App on Phone";
-  installBtn.style.cssText = "display:block;width:100%;max-width:760px;margin:0 auto 14px;background:#132c4a;color:#38bdf8;border:1px solid #2563eb;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;";
-
-  const tipBox = document.createElement("div");
-  tipBox.style.cssText = "display:none;max-width:760px;margin:0 auto 14px;background:#0c223b;border:1px solid #38bdf8;color:#e0f2fe;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;";
-
-  let deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-
-  installBtn.onclick = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      deferredPrompt = null;
-      return;
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("pro") === "1" || params.get("paid") === "1") {
+      localStorage.setItem("mcbt_pro", "1"); localStorage.setItem("mcbt_pro_unlocked", "1");
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
-    tipBox.style.display = "block";
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    tipBox.innerHTML = isIOS
-      ? "📲 <b>How to save app icon on iPhone / iPad:</b><br>1. Open this link in <b>Safari</b>.<br>2. Tap the <b>Share button (□↑)</b> at the bottom of your screen.<br>3. Scroll down and tap <b>'Add to Home Screen'</b> → <b>'Add'</b>.<br>⚓ The app icon will appear on your iPhone screen & work offline at sea!"
-      : "📲 <b>How to install on Android / PC:</b><br>Tap the browser menu <b>(⋮)</b> in the top-right corner and select <b>'Install app'</b> or <b>'Add to Home screen'</b> — it saves the app icon to your phone for offline sea access!";
-  };
+    var isPro = localStorage.getItem("mcbt_pro") === "1" || localStorage.getItem("mcbt_pro_unlocked") === "1";
+    var todayKey = "mcbt_uses_" + new Date().toISOString().slice(0, 10);
+    var usedToday = parseInt(localStorage.getItem(todayKey) || "0", 10);
 
-  document.body.insertBefore(tipBox, document.body.firstChild);
-  document.body.insertBefore(installBtn, document.body.firstChild);
-</script>
-<script>
-(function() {
-  var langs = [
-    ["en", "English", "🇬🇧 English (Default)"],
-    ["hr", "Croatian", "🇭🇷 Hrvatski (Croatian)"],
-    ["sr", "Serbian", "🇷🇸 Srpski (Serbian)"],
-    ["bs", "Bosnian", "🇧🇦 Bosanski (Bosnian)"],
-    ["tl", "Filipino Tagalog", "🇵🇭 Filipino / Tagalog"],
-    ["hi", "Hindi", "🇮🇳 Hindi / Indian"],
-    ["id", "Indonesian", "🇮🇩 Bahasa Indonesia"],
-    ["uk", "Ukrainian", "🇺🇦 Українська (Ukrainian)"],
-    ["ru", "Russian", "🇷🇺 Русский (Russian)"],
-    ["el", "Greek", "🇬🇷 Ελληνικά (Greek)"],
-    ["tr", "Turkish", "🇹🇷 Türkçe (Turkish)"],
-    ["es", "Spanish", "🇪🇸 Español (Spanish)"],
-    ["pt", "Portuguese", "🇵🇹 Português (Portuguese)"],
-    ["ar", "Arabic", "🇸🇦 العربية (Arabic)"],
-    ["zh-CN", "Chinese", "🇨🇳 中文 (Chinese)"]
-  ];
+    var quotaBadge = document.getElementById("quotaBadge"), paywallBox = document.getElementById("paywallBox");
+    var askBtn = document.getElementById("askBtn"), qInput = document.getElementById("qInput");
+    var imgInput = document.getElementById("imgInput"), previewImg = document.getElementById("previewImg");
+    var answerBox = document.getElementById("answerBox"), imageBase64 = "";
 
-  var box = document.createElement("div");
-  box.style.marginBottom = "12px";
-  var optsHtml = langs.map(function(l) { return '<option value="' + l[0] + '" data-name="' + l[1] + '">' + l[2] + '</option>'; }).join("");
-  box.innerHTML = '<label for="aiLang">🌐 Language / Jezik</label><select id="aiLang">' + optsHtml + '</select>';
+    if (localStorage.getItem("mcbt_lang")) langSelect.value = localStorage.getItem("mcbt_lang");
+    if (localStorage.getItem("mcbt_exam")) examSelect.value = localStorage.getItem("mcbt_exam");
 
-  var t = document.getElementById("topic");
-  if (t && t.parentNode) t.parentNode.insertBefore(box, t.previousElementSibling || t);
-
-  var sel = document.getElementById("aiLang");
-  var cache = {};
-
-  function trText(txt, code) {
-    if (!txt || code === "en") return Promise.resolve(txt);
-    var key = code + ":" + txt;
-    if (cache[key]) return Promise.resolve(cache[key]);
-    var api = "https://translate.googleapis." + "com/translate_a/single?client=gtx&sl=en&tl=" + encodeURIComponent(code) + "&dt=t&q=" + encodeURIComponent(txt);
-    return fetch(api)
-      .then(function(r) { return r.json(); })
-      .then(function(d) {
-        var res = d[0].map(function(x) { return x[0]; }).join("");
-        cache[key] = res;
-        return res;
-      })
-      .catch(function() { return txt; });
-  }
-
-  function translateUI(code) {
-    var els = document.querySelectorAll("h1, .sub, label:not([for='aiLang']), button, .lock-banner h3, .lock-banner p, .offline-q, .offline-a, #topic option");
-    els.forEach(function(el) {
-      if (!el.dataset.orig) el.dataset.orig = el.innerText.trim();
-      if (code === "en") {
-        el.innerText = el.dataset.orig;
-      } else {
-        trText(el.dataset.orig, code).then(function(t) { el.innerText = t; });
-      }
-    });
-    var inputs = document.querySelectorAll("#qInput, #searchOffline");
-    inputs.forEach(function(inp) {
-      if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder;
-      if (code === "en") {
-        inp.placeholder = inp.dataset.origPh;
-      } else {
-        trText(inp.dataset.origPh, code).then(function(t) { inp.placeholder = t; });
-      }
-    });
-  }
-
-  if (sel) {
-    var saved = localStorage.getItem("mcbt_lang_code") || "en";
-    sel.value = saved;
-    if (saved !== "en") setTimeout(function() { translateUI(saved); }, 300);
-    sel.onchange = function() {
-      localStorage.setItem("mcbt_lang_code", sel.value);
-      translateUI(sel.value);
+    var BALKAN = { sub:"Uslikaj ili zalijepi pomorsko ispitno pitanje za brzi tačan odgovor i objašnjenje propisa.", ph:"Zalijepi CES / CBT / Marlins / STCW pitanje i ponuđene odgovore (A, B, C, D) ovdje...", photo:"📷 Uslikaj / Učitaj sliku", ask:"⚡ Provjeri tačan odgovor i objašnjenje", lockT:"🔒 Iskorišćen dnevni besplatni limit", lockD:"Otključaj neograničeno rješavanje svih pomorskih ispita zauvijek jednokratnom uplatom.", unlock:"Otključaj neograničeni PRO — €9.99" };
+    var UI = {
+      "Croatian": { sub:BALKAN.sub, ph:BALKAN.ph, photo:BALKAN.photo, ask:"⚡ Provjeri točan odgovor i objašnjenje", lockT:"🔒 Iskorišten dnevni besplatni limit", lockD:BALKAN.lockD, unlock:BALKAN.unlock },
+      "Slovenian": { sub:"Fotografirajte ali prilepite pomorsko izpitno vprašanje za takojšen pravilen odgovor in razlago.", ph:"Prilepite vprašanje CES / CBT / Marlins / STCW in možnosti (A, B, C, D) tukaj...", photo:"📷 Fotografiraj / Naloži sliko", ask:"⚡ Pridobi pravilen odgovor in razlago", lockT:"🔒 Dnevna brezplačna omejitev je dosežena", lockD:"Odklenite neomejeno reševanje vseh pomorskih izpitov za vedno z enkratnim plačilom.", unlock:"Odkleni neomejeni PRO — €9.99" },
+      "Montenegrin":BALKAN, "Serbian":BALKAN, "Bosnian":BALKAN
     };
-  }
 
-  var origFetch = window.fetch;
-  window.fetch = function(url, opts) {
-    if (typeof url === "string" && url.indexOf("cbt-ai") !== -1 && opts && opts.body && sel && sel.value !== "en") {
-      try {
-        var langName = sel.options[sel.selectedIndex].getAttribute("data-name") || "English";
-        var b = JSON.parse(opts.body);
-        var r = " IMPORTANT: Keep the exact English exam option letter and English answer text under CORRECT ANSWER, but write REGULATION & EXPLANATION and KEY EXAM RULE strictly in " + langName + " language.";
-        ["text","prompt","message","msg","q","question"].forEach(function(k) { if (b[k]) b[k] += r; });
-        opts.body = JSON.stringify(b);
-      } catch(e) {}
+    function applyLang() {
+      var l = langSelect.value; localStorage.setItem("mcbt_lang", l); var t = UI[l];
+      document.getElementById("appSub").textContent = t ? t.sub : "Snap a photo or paste any maritime exam question for instant regulation verification & explanation.";
+      qInput.placeholder = t ? t.ph : "Paste your CES / CBT / Marlins / STCW question and options (A, B, C, D) here...";
+      document.getElementById("photoLabel").textContent = t ? t.photo : "📷 Snap / Upload Photo";
+      if (!askBtn.disabled) askBtn.textContent = t ? t.ask : "⚡ Get Verified Answer & Explanation";
+      document.getElementById("lockTitle").textContent = t ? t.lockT : "🔒 Daily Free Limit Reached";
+      document.getElementById("lockDesc").textContent = t ? t.lockD : "Unlock unlimited CES, Seagull CBT, Marlins & STCW explanations + photo scans forever with a single one-time payment.";
+      document.getElementById("stripeBtn").textContent = t ? t.unlock : "Unlock Unlimited PRO — €9.99";
     }
-    return origFetch.apply(this, arguments);
-  };
-    var b = document.querySelector(".badge");
-  if (b) b.textContent = "⚓ CES • STCW • SOLAS • MARPOL • ISPS • ECDIS";
-  var h = document.querySelector("h1");
-  if (h) h.innerHTML = 'Maritime <span style="color:#38bdf8;">CES & CBT</span> Exam Helper AI';
-  var s = document.querySelector(".sub");
-  if (s) s.textContent = "Snap a photo of your PC screen or paste any CES (Crew Evaluation System), Seagull, or STCW question to get the verified answer + regulation explanation in 3 seconds.";
-  if (t) {
-    var cesOpt = document.createElement("option");
-    cesOpt.value = "CES (Crew Evaluation System) / Seagull CBT";
-    cesOpt.textContent = "CES (Crew Evaluation System) / Seagull CBT";
-    t.insertBefore(cesOpt, t.firstChild);
-    t.value = cesOpt.value;
-  }
-
-})();
-</script>
-<script>
-(function() {
-  var TOPIC = "mcbt_crew_wall_live_982";
-  var ADMIN_TOPIC = "mcbt_admin_activity_982";
-  var API = "https://ntfy.sh/" + TOPIC;
-  var lastSeenId = localStorage.getItem("mcbt_last_msg_id") || "";
-
-      document.addEventListener("click", function(e) {
-    var el = e.target && e.target.closest("a, button");
-    if (!el) return;
-    var href = el.getAttribute("href") || "";
-    var id = el.id || "";
-            var ntfyUrl = "https://ntfy." + "sh/" + ADMIN_TOPIC;
-
-        if (href.indexOf("stripe.com") !== -1) {
-      fetch(ntfyUrl, {
-        method: "POST",
-        keepalive: true,
-        body: "💳 User Clicked €9.99 Checkout!"
-      }).catch(function() {});
-    } else if (id === "askBtn" || (el.className && el.className.indexOf("primary") !== -1) || (el.textContent && el.textContent.indexOf("Get Verified") !== -1) || el.tagName === "BUTTON") {
-      if (el.id === "crewSend" || el.id === "crewNotifyBtn") return;
-      var qEl = document.getElementById("qInput") || document.querySelector("textarea");
-      var qTxt = (qEl && qEl.value ? qEl.value.trim() : "Photo / Exam Question").slice(0, 120);
-      fetch(ntfyUrl, {
-        method: "POST",
-        keepalive: true,
-        body: "⚡ New CES/CBT Question: " + qTxt
-      }).catch(function() {});
+    function updateQuotaUI() {
+      if (isPro) { quotaBadge.textContent="⭐ PRO Unlimited Active"; quotaBadge.style.color="#fbbf24"; quotaBadge.style.borderColor="rgba(251,191,36,0.4)"; paywallBox.style.display="none"; return; }
+      var left = Math.max(0, 2 - usedToday);
+      quotaBadge.textContent = left + (left === 1 ? " free use left today" : " free uses left today");
+      if (left === 0) paywallBox.style.display = "block";
     }
-  
+    langSelect.addEventListener("change", applyLang);
+    examSelect.addEventListener("change", function(){ localStorage.setItem("mcbt_exam", examSelect.value); });
+    applyLang(); updateQuotaUI();
+    function notifyAdmin(txt) { fetch(ADMIN_URL, { method:"POST", keepalive:true, body:txt }).catch(function(){}); }
+    document.getElementById("stripeBtn").addEventListener("click", function(){ notifyAdmin("User Clicked 9.99 Checkout on Maritime CES/CBT AI"); window.open(STRIPE_URL, "_blank", "noopener"); });
 
-    
-
-  });
-
-
-
-  var wrap = document.createElement("div");
-  wrap.style.cssText = "max-width:760px;margin:18px auto 24px;background:#0d1f36;border:1px solid #1e3a5f;border-radius:14px;padding:16px;color:#e2e8f0;font-family:inherit;";
-  wrap.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><h3 style="margin:0;font-size:16px;color:#38bdf8;">💬 Seafarers Crew Wall & Reviews</h3><button id="crewNotifyBtn" type="button" style="background:#132c4a;color:#38bdf8;border:1px solid #2563eb;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">🔔 Enable Alerts</button></div>' +
-    '<div id="crewMsgs" style="max-height:240px;overflow-y:auto;background:#07111f;border:1px solid #1e293b;border-radius:10px;padding:10px;margin-bottom:10px;font-size:13px;line-height:1.45;"></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-    '<input id="crewRank" type="text" maxlength="28" placeholder="Rank / Name (e.g. Ch. Off, 2/E)" style="flex:1;min-width:130px;background:#07111f;border:1px solid #334155;border-radius:8px;padding:9px;color:#fff;font-size:13px;">' +
-    '<input id="crewText" type="text" maxlength="240" placeholder="Write review or CES/CBT tip..." style="flex:2;min-width:180px;background:#07111f;border:1px solid #334155;border-radius:8px;padding:9px;color:#fff;font-size:13px;">' +
-    '<button id="crewSend" type="button" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;">Send</button>' +
-    '</div>';
-
-  var container = document.querySelector(".container") || document.body;
-  container.appendChild(wrap);
-
-  var box = document.getElementById("crewMsgs");
-  var rankInp = document.getElementById("crewRank");
-  var textInp = document.getElementById("crewText");
-  var sendBtn = document.getElementById("crewSend");
-  var notifyBtn = document.getElementById("crewNotifyBtn");
-  rankInp.value = localStorage.getItem("mcbt_rank") || "";
-
-  function updateNotifyBtn() {
-    if ("Notification" in window && Notification.permission === "granted") {
-      notifyBtn.textContent = "🔔 Alerts ON";
-      notifyBtn.style.borderColor = "#10b981";
-      notifyBtn.style.color = "#34d399";
-    }
-  }
-  updateNotifyBtn();
-
-  notifyBtn.onclick = function() {
-    if (!("Notification" in window)) return;
-    Notification.requestPermission().then(function() { updateNotifyBtn(); });
-  };
-
-  function esc(s) {
-    return String(s || "").replace(/[&<>"']/g, function(c) {
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    imgInput.addEventListener("change", function(e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function(ev){ imageBase64 = ev.target.result; previewImg.src = imageBase64; previewImg.style.display = "block"; };
+      r.readAsDataURL(f);
     });
-  }
 
-  function render(list) {
-    if (!list || !list.length) {
-      box.innerHTML = '<div style="color:#64748b;text-align:center;padding:12px;">No messages yet. Be the first seafarer to leave a review or CES tip!</div>';
-      return;
-    }
-    box.innerHTML = list.slice(-40).map(function(m) {
-      var d = new Date((m.time || Date.now()/1000) * 1000);
-      var ts = d.toLocaleDateString() + " " + d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
-      return '<div style="padding:7px 0;border-bottom:1px solid #13233a;"><div style="display:flex;justify-content:space-between;font-size:11px;color:#38bdf8;margin-bottom:2px;"><b>⚓ ' + esc(m.title || "Seafarer") + '</b><span style="color:#64748b;">' + esc(ts) + '</span></div><div style="color:#e2e8f0;">' + esc(m.message) + '</div></div>';
-    }).join("");
-    box.scrollTop = box.scrollHeight;
-  }
+    askBtn.addEventListener("click", function() {
+      if (!isPro && usedToday >= 2) { paywallBox.style.display = "block"; paywallBox.scrollIntoView({ behavior:"smooth" }); return; }
+      var q = qInput.value.trim(); if (!q && !imageBase64) { qInput.focus(); return; }
+      var lang = langSelect.value, exam = examSelect.value;
+      notifyAdmin("Question [" + exam + " | " + lang + "]: " + (q || "Photo").slice(0, 110));
+      askBtn.disabled = true; askBtn.textContent = "⏳ Analyzing maritime regulations...";
+      answerBox.style.display = "block"; answerBox.textContent = "Checking IMO / SOLAS / MARPOL / COLREGs / STCW / IGC / Marlins rules...";
+      var promptText = "You are a Senior Master Mariner, Chief Engineer & Maritime Instructor specializing in " + exam + ". Analyze this exam question. Keep the exact English answer letter and English option text clearly visible first, then explain why it is correct according to official IMO/industry rules in " + lang + ".\n\nQuestion:\n" + q;
 
-  function loadMsgs() {
-    var cached = [];
-    try { cached = JSON.parse(localStorage.getItem("mcbt_chat_cache") || "[]"); } catch(e) {}
-    if (cached.length) render(cached);
-    fetch(API + "/json?poll=1&since=30d")
-      .then(function(r) { return r.text(); })
-      .then(function(txt) {
-        var lines = txt.trim().split("\n").filter(Boolean);
-        var items = [];
-        lines.forEach(function(l) {
-          try {
-            var o = JSON.parse(l);
-            if (o.event === "message" && o.message) items.push(o);
-          } catch(e) {}
-        });
-        if (items.length) {
-          var newest = items[items.length - 1];
-          if (lastSeenId && newest.id && newest.id !== lastSeenId) {
-            if ("Notification" in window && Notification.permission === "granted") {
-              new Notification("⚓ " + (newest.title || "Seafarer"), { body: newest.message });
-            }
-          }
-          if (newest.id) {
-            lastSeenId = newest.id;
-            localStorage.setItem("mcbt_last_msg_id", lastSeenId);
-          }
-          localStorage.setItem("mcbt_chat_cache", JSON.stringify(items));
-          render(items);
-        } else if (!cached.length) {
-          render([]);
-        }
+      fetch(WORKER_URL, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: promptText, question: promptText, image: imageBase64 || undefined, language: lang })
       })
-      .catch(function() { if (!cached.length) render([]); });
-  }
-
-  sendBtn.onclick = function() {
-    var msg = textInp.value.trim();
-    if (!msg) return;
-    var rk = rankInp.value.trim() || "Seafarer";
-    localStorage.setItem("mcbt_rank", rk);
-    sendBtn.disabled = true;
-    sendBtn.textContent = "...";
-    fetch(API, {
-      method: "POST",
-      
-            body: rk + ": " + msg
-
-    }).then(function() {
-      textInp.value = "";
-      sendBtn.disabled = false;
-      sendBtn.textContent = "Send";
-      loadMsgs();
-    }).catch(function() {
-      sendBtn.disabled = false;
-      sendBtn.textContent = "Send";
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        answerBox.textContent = d.answer || d.reply || d.response || d.text || (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || JSON.stringify(d);
+        if (!isPro) { usedToday += 1; localStorage.setItem(todayKey, String(usedToday)); updateQuotaUI(); }
+      })
+      .catch(function(){ answerBox.textContent = "Connection error. Please check internet connection and try again."; })
+      .finally(function(){ askBtn.disabled = false; applyLang(); });
     });
-  };
 
-  textInp.addEventListener("keydown", function(e) { if (e.key === "Enter") sendBtn.click(); });
-  loadMsgs();
-  setInterval(loadMsgs, 15000);
-})();
-</script>
-<footer style="max-width:760px;margin:0 auto 28px;padding:12px 16px;text-align:center;font-size:11px;line-height:1.5;color:#64748b;">
-  <b>Terms of Use &amp; Disclaimer:</b> This AI tool is provided strictly for educational, training, and self-study purposes. It is an independent study aid and is not affiliated with, endorsed by, or connected to Seagull Maritime, Ocean Technologies Group (CES), IMO, or any flag state authority. Users are solely responsible for complying with all examination rules and company policies. PRO access is a one-time digital unlock for personal study use.
-</footer>
-
+    var crewMsgs = document.getElementById("crewMsgs"), crewRank = document.getElementById("crewRank"), crewText = document.getElementById("crewText"), crewSend = document.getElementById("crewSend");
+    crewRank.value = localStorage.getItem("mcbt_rank") || "";
+    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function loadMsgs() {
+      fetch(CHAT_URL + "/json?poll=1&since=all").then(function(r){ return r.text(); }).then(function(txt){
+        var items = [];
+        txt.trim().split("\n").filter(Boolean).forEach(function(l){ try{ var o=JSON.parse(l); if(o.event==="message" && o.message) items.push(o); }catch(e){} });
+        if (!items.length) { crewMsgs.innerHTML = '<div style="color:#64748b;">No messages yet. Be the first seafarer to post!</div>'; return; }
+        crewMsgs.innerHTML = items.slice(-30).map(function(m){
+          var dt = m.time ? new Date(m.time*1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) : "";
+          var raw = m.message, idx = raw.indexOf(": ");
+          var who = m.title || (idx > 0 && idx < 32 ? raw.slice(0, idx) : "Seafarer");
+          var body = (!m.title && idx > 0 && idx < 32) ? raw.slice(idx + 2) : raw;
+          return '<div class="msg-item"><div class="msg-head">' + esc(who) + '<span class="msg-time">' + dt + '</span></div><div class="msg-body">' + esc(body) + '</div></div>';
+        }).join("");
+        crewMsgs.scrollTop = crewMsgs.scrollHeight;
+      }).catch(function(){});
+    }
+    function sendMsg() {
+      var msg = crewText.value.trim(); if (!msg) return;
+      var rk = crewRank.value.trim() || "Seafarer"; localStorage.setItem("mcbt_rank", rk);
+      crewSend.disabled = true; crewSend.textContent = "...";
+      fetch(CHAT_URL, { method:"POST", keepalive:true, body: rk + ": " + msg })
+        .then(function(){ crewText.value = ""; setTimeout(loadMsgs, 350); })
+        .catch(function(){})
+        .finally(function(){ crewSend.disabled = false; crewSend.textContent = "Send"; });
+    }
+    crewSend.addEventListener("click", sendMsg);
+    crewText.addEventListener("keydown", function(e){ if (e.key === "Enter") sendMsg(); });
+    loadMsgs(); setInterval(loadMsgs, 12000);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+  })();
+  </script>
 </body>
 </html>
