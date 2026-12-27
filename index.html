@@ -556,8 +556,9 @@
     sendBtn.textContent = "...";
     fetch(API, {
       method: "POST",
-      headers: { "Title": rk },
-      body: msg
+      
+            body: rk + ": " + msg
+
     }).then(function() {
       textInp.value = "";
       sendBtn.disabled = false;
