@@ -316,58 +316,34 @@
   document.body.insertBefore(installBtn, document.body.firstChild);
 </script>
 <script>
-  const langLabel = document.createElement("label");
-  langLabel.textContent = "🌐 Explanation Language (AI Reply)";
-  langLabel.setAttribute("for", "aiLang");
-
-  const langSelect = document.createElement("select");
-  langSelect.id = "aiLang";
-  const langs = [
-    ["English", "🇬🇧 English (Default)"],
-    ["Croatian (Hrvatski)", "🇭🇷 Hrvatski (Croatian)"],
-    ["Serbian (Srpski)", "🇷🇸 Srpski (Serbian)"],
-    ["Bosnian (Bosanski)", "🇧🇦 Bosanski (Bosnian)"],
-    ["Tagalog / Filipino", "🇵🇭 Filipino / Tagalog"],
-    ["Hindi (हिन्दी)", "🇮🇳 Hindi / Indian"],
-    ["Indonesian (Bahasa Indonesia)", "🇮🇩 Bahasa Indonesia"],
-    ["Ukrainian (Українська)", "🇺🇦 Українська (Ukrainian)"],
-    ["Russian (Русский)", "🇷🇺 Русский (Russian)"],
-    ["Greek (Ελληνικά)", "🇬🇷 Ελληνικά (Greek)"],
-    ["Turkish (Türkçe)", "🇹🇷 Türkçe (Turkish)"],
-    ["Spanish (Español)", "🇪🇸 Español (Spanish)"],
-    ["Portuguese (Português)", "🇵🇹 Português (Portuguese)"],
-    ["Arabic (العربية)", "🇸🇦 العربية (Arabic)"],
-    ["Chinese (中文)", "🇨🇳 中文 (Chinese)"]
-  ];
-  langs.forEach(([val, txt]) => {
-    const opt = document.createElement("option");
-    opt.value = val;
-    opt.textContent = txt;
-    langSelect.appendChild(opt);
-  });
-  langSelect.value = localStorage.getItem("mcbt_lang") || "English";
-  langSelect.onchange = () => localStorage.setItem("mcbt_lang", langSelect.value);
-
-  const topicEl = document.getElementById("topic");
-  topicEl.parentNode.insertBefore(langLabel, topicEl);
-  topicEl.parentNode.insertBefore(langSelect, topicEl);
-
-  const origFetch = window.fetch;
+(function() {
+  var box = document.createElement("div");
+  box.style.marginBottom = "12px";
+  box.innerHTML = '<label for="aiLang">🌐 Explanation Language (AI Reply)</label><select id="aiLang"><option value="English">🇬🇧 English (Default)</option><option value="Croatian">🇭🇷 Hrvatski (Croatian)</option><option value="Serbian">🇷🇸 Srpski (Serbian)</option><option value="Bosnian">🇧🇦 Bosanski (Bosnian)</option><option value="Filipino Tagalog">🇵🇭 Filipino / Tagalog</option><option value="Hindi">🇮🇳 Hindi / Indian</option><option value="Indonesian">🇮🇩 Bahasa Indonesia</option><option value="Ukrainian">🇺🇦 Українська (Ukrainian)</option><option value="Russian">🇷🇺 Русский (Russian)</option><option value="Greek">🇬🇷 Ελληνικά (Greek)</option><option value="Turkish">🇹🇷 Türkçe (Turkish)</option><option value="Spanish">🇪🇸 Español (Spanish)</option><option value="Portuguese">🇵🇹 Português (Portuguese)</option><option value="Arabic">🇸🇦 العربية (Arabic)</option><option value="Chinese">🇨🇳 中文 (Chinese)</option></select>';
+  var t = document.getElementById("topic");
+  if (t && t.parentNode) {
+    t.parentNode.insertBefore(box, t.previousElementSibling || t);
+  }
+  var sel = document.getElementById("aiLang");
+  if (sel) {
+    sel.value = localStorage.getItem("mcbt_lang") || "English";
+    sel.onchange = function() { localStorage.setItem("mcbt_lang", sel.value); };
+  }
+  var origFetch = window.fetch;
   window.fetch = function(url, opts) {
-    if (typeof url === "string" && url.includes("cbt-ai") && opts && opts.body) {
-      const chosen = langSelect.value;
-      if (chosen && chosen !== "English") {
-        const bodyObj = JSON.parse(opts.body);
-        const addRule = " IMPORTANT: Keep the exact English exam option letter/text under CORRECT ANSWER, but write the REGULATION & EXPLANATION and KEY EXAM RULE strictly in " + chosen + " language.";
-        ["text", "prompt", "message", "msg", "q", "question"].forEach(k => {
-          if (bodyObj[k]) bodyObj[k] += addRule;
-        });
-        opts.body = JSON.stringify(bodyObj);
-      }
+    if (typeof url === "string" && url.indexOf("cbt-ai") !== -1 && opts && opts.body && sel && sel.value !== "English") {
+      try {
+        var b = JSON.parse(opts.body);
+        var r = " IMPORTANT: Keep the exact English exam option under CORRECT ANSWER, but write REGULATION & EXPLANATION and KEY EXAM RULE strictly in " + sel.value + " language.";
+        ["text","prompt","message","msg","q","question"].forEach(function(k) { if (b[k]) b[k] += r; });
+        opts.body = JSON.stringify(b);
+      } catch(e) {}
     }
     return origFetch.apply(this, arguments);
   };
+})();
 </script>
+
 
 </body>
 </html>
